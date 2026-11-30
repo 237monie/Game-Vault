@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Checkout - Game Store">
+  <title>Checkout - Game Store</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header></header>
+
+  <main>
+    <section class="section container">
+      <h1 style="margin-bottom: 30px;">Checkout</h1>
+
+      <div class="checkout-container">
+        <!-- Checkout Form -->
+        <div class="checkout-form">
+          <form onsubmit="handleCheckoutForm(event)">
+            <!-- Billing Information -->
+            <div class="form-section">
+              <h3>Billing Information</h3>
+
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" name="name" required>
+              </div>
+
+              <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" name="email" required>
+              </div>
+
+              <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" name="phone" required>
+              </div>
+
+              <div class="form-group">
+                <label>Street Address *</label>
+                <input type="text" name="address" required>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>City *</label>
+                  <input type="text" name="city" required>
+                </div>
+                <div class="form-group">
+                  <label>Postal Code *</label>
+                  <input type="text" name="postal" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Country *</label>
+                <select name="country" required>
+                  <option value="">Select Country</option>
+                  <option value="United States">United States</option>
+                  <option value="Canada">Canada</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Cameroon">Cameroon</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form-section">
+              <h3>Payment Method</h3>
+
+              <div class="form-group">
+                <label>Select Payment Method *</label>
+                <select name="payment-method" required>
+                  <option value="">Choose Payment Method</option>
+                  <option value="Credit/Debit Card">Credit/Debit Card</option>
+                  <option value="PayPal">PayPal</option>
+                  <option value="Mobile Money (MTN MoMo)">Mobile Money (MTN MoMo)</option>
+                  <option value="Mobile Money (Orange Money)">Mobile Money (Orange Money)</option>
+                  <option value="Cash on Delivery">Cash on Delivery</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Special Requests or Notes</label>
+                <textarea name="notes" placeholder="Any special instructions..."></textarea>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-place-order">
+              Send Order via WhatsApp
+            </button>
+
+            <p style="text-align: center; color: #666; font-size: 12px; margin-top: 15px;">
+              Your order will be sent to our WhatsApp number for confirmation.
+            </p>
+          </form>
+        </div>
+
+        <!-- Order Summary -->
+        <div id="order-summary-container">
+          <!-- Order summary rendered by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Security Info -->
+      <section style="margin-top: 40px; text-align: center; color: #666; font-size: 14px;">
+        <p>🔒 Your information is secure and encrypted</p>
+        <p>💳 All transactions are processed securely</p>
+      </section>
+    </section>
+  </main>
+
+  <footer></footer>
+
+  <a href="https://wa.me/237651810593" class="whatsapp-float" target="_blank">WA</a>
+  <button class="back-to-top">TOP</button>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCheckoutPage();
+
+      if (cart.items.length === 0) {
+        document.querySelector('.checkout-form').innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">[CART]</div>
+            <h2>Your cart is empty</h2>
+            <p>Add items to your cart to proceed with checkout.</p>
+            <a href="index.html" class="btn-primary" style="display: inline-block; margin-top: 20px;">Continue Shopping</a>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

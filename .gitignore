@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Backend
+backend/uploads/
+backend/.env
+backend/.env.local
+backend/config/serviceAccountKey.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+.cache/
+
+# Firebase
+.firebaserc
+firebase-debug.log
+
+# Keep everything else
+# (HTML files, CSS, JS, images, documentation all included)

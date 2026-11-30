@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital Store - Game Passes, Gift Cards - Game Store">
+  <title>Digital Store - Game Store</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header></header>
+
+  <main>
+    <section class="section container">
+      <h1 style="margin-bottom: 30px;">Digital Store</h1>
+      <p style="font-size: 16px; color: #666; margin-bottom: 30px;">Gift cards, game passes, and digital subscriptions.</p>
+
+      <!-- Gift Cards Section -->
+      <div style="margin-bottom: 60px;">
+        <h2 class="section-title">Gift Cards</h2>
+        <p style="color: #666; margin-bottom: 20px;">Perfect for any gaming gift!</p>
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ff6b35, #ff8c5a);">
+              <span style="font-size: 48px; font-weight: 700;">GIFT</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">$50 Gift Card</h3>
+              <div class="card-price">
+                <span class="card-price-current">$50.00</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-add-cart" onclick="addToCart('giftcard-50')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ff6b35, #ff8c5a);">
+              <span style="font-size: 48px; font-weight: 700;">GIFT</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">$100 Gift Card</h3>
+              <div class="card-price">
+                <span class="card-price-current">$100.00</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-add-cart" onclick="addToCart('giftcard-100')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Passes Section -->
+      <div>
+        <h2 class="section-title">Game Pass & Subscriptions</h2>
+        <p style="color: #666; margin-bottom: 20px;">Play hundreds of games with these subscriptions.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+          <!-- Xbox Game Pass -->
+          <div style="background: #f8f9fa; padding: 30px; border-radius: 8px; border: 2px solid var(--border-color);">
+            <h3 style="margin-bottom: 15px;">Xbox Game Pass</h3>
+            <p style="color: #666; margin-bottom: 20px;">Play over 100+ games across console, cloud, and PC</p>
+            <div style="margin-bottom: 20px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>1 Month</span>
+                <strong>$10.99</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>3 Months</span>
+                <strong>$29.99</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <span>12 Months</span>
+                <strong>$179.99</strong>
+              </div>
+            </div>
+            <button class="btn-add-cart" onclick="addToCart('xbox-gamepass')">Add to Cart</button>
+          </div>
+
+          <!-- PlayStation Plus -->
+          <div style="background: #f8f9fa; padding: 30px; border-radius: 8px; border: 2px solid var(--border-color);">
+            <h3 style="margin-bottom: 15px;">PlayStation Plus</h3>
+            <p style="color: #666; margin-bottom: 20px;">Online multiplayer, cloud storage, game library</p>
+            <div style="margin-bottom: 20px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>1 Month</span>
+                <strong>$10.99</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>3 Months</span>
+                <strong>$29.99</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <span>12 Months</span>
+                <strong>$99.99</strong>
+              </div>
+            </div>
+            <button class="btn-add-cart">Coming Soon</button>
+          </div>
+
+          <!-- Nintendo Switch Online -->
+          <div style="background: #f8f9fa; padding: 30px; border-radius: 8px; border: 2px solid var(--border-color);">
+            <h3 style="margin-bottom: 15px;">Nintendo Switch Online</h3>
+            <p style="color: #666; margin-bottom: 20px;">Online play, cloud saves, NES/SNES game library</p>
+            <div style="margin-bottom: 20px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>1 Month</span>
+                <strong>$4.99</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>3 Months</span>
+                <strong>$12.99</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <span>12 Months</span>
+                <strong>$49.99</strong>
+              </div>
+            </div>
+            <button class="btn-add-cart">Coming Soon</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer></footer>
+
+  <a href="https://wa.me/237651810593" class="whatsapp-float" target="_blank">WA</a>
+  <button class="back-to-top">TOP</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

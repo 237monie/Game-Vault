@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Game Store - Your ultimate gaming destination for consoles, games, and accessories. Shop PS5, Xbox, Nintendo Switch, and PC gaming products.">
+  <title>Game Store - Gaming Consoles, Games & Accessories</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header (rendered by JavaScript) -->
+  <header></header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Slider -->
+    <section class="hero-slider">
+      <div class="hero-slide active" style="background-image: url('images/banners/banner1.jpg');">
+        <div class="hero-slide-content">
+          <h2>Welcome to Game Store</h2>
+          <p>Discover the latest gaming consoles and exclusive titles</p>
+          <a href="playstation.html" class="btn-primary">Shop PlayStation</a>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image: url('images/banners/banner2.jpg');">
+        <div class="hero-slide-content">
+          <h2>Xbox Series X | S</h2>
+          <p>The most powerful console generation ever</p>
+          <a href="xbox.html" class="btn-primary">Shop Xbox</a>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image: url('images/banners/banner3.jpg');">
+        <div class="hero-slide-content">
+          <h2>Nintendo Switch 2</h2>
+          <p>Play your way with innovative gaming</p>
+          <a href="nintendo.html" class="btn-primary">Shop Nintendo</a>
+        </div>
+      </div>
+
+      <button class="slider-arrow prev">‹</button>
+      <button class="slider-arrow next">›</button>
+
+      <div class="slider-controls">
+        <div class="slider-dot active"></div>
+        <div class="slider-dot"></div>
+        <div class="slider-dot"></div>
+      </div>
+    </section>
+
+    <!-- Shop by Platform -->
+    <section class="section container">
+      <h2 class="section-title">Shop by Platform</h2>
+      <div class="platform-tiles">
+        <div class="platform-tile">
+          <div class="platform-tile-icon">PS</div>
+          <div class="platform-tile-title">PlayStation</div>
+        </div>
+        <div class="platform-tile">
+          <div class="platform-tile-icon">XB</div>
+          <div class="platform-tile-title">Xbox</div>
+        </div>
+        <div class="platform-tile">
+          <div class="platform-tile-icon">NS</div>
+          <div class="platform-tile-title">Nintendo</div>
+        </div>
+        <div class="platform-tile">
+          <div class="platform-tile-icon">PC</div>
+          <div class="platform-tile-title">PC Gaming</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deals of the Day -->
+    <section class="section container">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h2 class="section-title" style="margin-bottom: 0;">Deals of the Day</h2>
+        <div class="countdown">
+          <div class="countdown-item">
+            <div class="countdown-number">00</div>
+            <div class="countdown-label">Days</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number">00</div>
+            <div class="countdown-label">Hours</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number">00</div>
+            <div class="countdown-label">Minutes</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number">00</div>
+            <div class="countdown-label">Seconds</div>
+          </div>
+        </div>
+      </div>
+      <div class="cards-grid" id="featured-products-container"></div>
+    </section>
+
+    <!-- Best Sellers Carousel -->
+    <section class="section container">
+      <h2 class="section-title">Best Sellers</h2>
+      <div class="carousel">
+        <div class="carousel-container" id="best-sellers-container"></div>
+        <button class="carousel-arrow prev">‹</button>
+        <button class="carousel-arrow next">›</button>
+      </div>
+    </section>
+
+    <!-- New Releases Carousel -->
+    <section class="section container">
+      <h2 class="section-title">New Releases</h2>
+      <div class="carousel">
+        <div class="carousel-container" id="new-releases-container"></div>
+        <button class="carousel-arrow prev">‹</button>
+        <button class="carousel-arrow next">›</button>
+      </div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="section container">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="platform-tiles">
+        <a href="accessories.html" style="text-decoration: none; color: inherit;">
+          <div class="platform-tile" style="cursor: pointer;">
+            <div class="platform-tile-icon">CTRL</div>
+            <div class="platform-tile-title">Controllers</div>
+          </div>
+        </a>
+        <a href="accessories.html" style="text-decoration: none; color: inherit;">
+          <div class="platform-tile" style="cursor: pointer;">
+            <div class="platform-tile-icon">HS</div>
+            <div class="platform-tile-title">Headsets</div>
+          </div>
+        </a>
+        <a href="accessories.html" style="text-decoration: none; color: inherit;">
+          <div class="platform-tile" style="cursor: pointer;">
+            <div class="platform-tile-icon">CHR</div>
+            <div class="platform-tile-title">Gaming Chairs</div>
+          </div>
+        </a>
+        <a href="collectibles.html" style="text-decoration: none; color: inherit;">
+          <div class="platform-tile" style="cursor: pointer;">
+            <div class="platform-tile-icon">COL</div>
+            <div class="platform-tile-title">Collectibles</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Pre-Owned Products -->
+    <section class="section container">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h2 class="section-title" style="margin-bottom: 0;">Pre-Owned Gaming [Recycle]</h2>
+        <a href="pre-owned.html" class="btn-primary">View All Pre-Owned</a>
+      </div>
+      <div class="carousel">
+        <div class="carousel-container" id="preowned-container"></div>
+        <button class="carousel-arrow prev">‹</button>
+        <button class="carousel-arrow next">›</button>
+      </div>
+    </section>
+
+    <!-- Brands Strip -->
+    <section class="brands-strip container">
+      <div class="brand-logo">
+        <strong style="font-size: 24px; color: #003087;">Sony</strong>
+      </div>
+      <div class="brand-logo">
+        <strong style="font-size: 24px; color: #107c10;">Microsoft</strong>
+      </div>
+      <div class="brand-logo">
+        <strong style="font-size: 24px; color: #e60012;">Nintendo</strong>
+      </div>
+      <div class="brand-logo">
+        <strong style="font-size: 24px; color: #000;">Logitech</strong>
+      </div>
+      <div class="brand-logo">
+        <strong style="font-size: 24px; color: #00ff00;">Razer</strong>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section container">
+      <h2 class="section-title">What Our Customers Say</h2>
+      <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"Amazing selection and fast shipping! Got my PS5 in perfect condition."</div>
+          <div class="testimonial-author">- Sarah M.</div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"Great prices on pre-owned games. Saved so much money!"</div>
+          <div class="testimonial-author">- James K.</div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"Customer service is incredible. Highly recommend Game Store!"</div>
+          <div class="testimonial-author">- Emma T.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trade-In Banner -->
+    <section class="section container">
+      <div style="background: linear-gradient(135deg, #1a1a2e, #0f3460); color: white; padding: 50px; border-radius: 8px; text-align: center;">
+        <h2 style="color: white; margin-bottom: 15px;">Trade In Your Old Gaming Gear</h2>
+        <p style="margin-bottom: 20px;">Get instant credit towards your next purchase</p>
+        <a href="trade-in.html" class="btn-primary">Start Trade-In</a>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section container">
+      <div class="newsletter">
+        <h2>Stay Updated</h2>
+        <p>Get exclusive deals and new releases delivered to your inbox</p>
+        <form class="newsletter-form" onsubmit="handleNewsletterSignup(event)">
+          <input type="email" placeholder="Enter your email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (rendered by JavaScript) -->
+  <footer></footer>
+
+  <!-- Floating Buttons -->
+  <a href="https://wa.me/237651810593" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">WA</a>
+  <button class="back-to-top" onclick="this.scrollIntoView({behavior:'smooth'})">TOP</button>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>
