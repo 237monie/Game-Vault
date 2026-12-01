@@ -333,7 +333,7 @@ function renderFooter() {
           <h4>Contact & Follow</h4>
           <p>Phone: 1-800-GAMESTORE</p>
           <p>Email: support@gamestore.com</p>
-          <p>WhatsApp: <a href="https://wa.me/237651810593" target="_blank">+237 651810593</a></p>
+          <p>WhatsApp: <a href="https://wa.me/19282742786" target="_blank">+1(928) 274-2786</a></p>
           <div class="social-icons">
             <a href="https://facebook.com/gamestore" class="social-icon" target="_blank" title="Visit Game Store on Facebook">f</a>
             <a href="https://tiktok.com/@gamestore" class="social-icon" target="_blank" title="Follow Game Store on TikTok">TT</a>
@@ -468,7 +468,7 @@ function initWhatsAppButton() {
   const btn = document.querySelector('.whatsapp-float');
   if (!btn) return;
 
-  btn.href = 'https://wa.me/237651810593?text=Hi%20Game%20Store,%20I%20need%20help%20with%20my%20order';
+  btn.href = 'https://wa.me/19282742786?text=Hi%20Game%20Store,%20I%20need%20help%20with%20my%20order';
   btn.target = '_blank';
 }
 
@@ -797,7 +797,7 @@ ${formData.get('notes')}
 Please confirm this order. Thank you!
   `.trim();
 
-  const whatsappUrl = `https://wa.me/237651810593?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = `https://wa.me/19282742786?text=${encodeURIComponent(message)}`;
   window.open(whatsappUrl, '_blank');
 
   cart.clear();
@@ -835,7 +835,7 @@ ${formData.get('compensation')}
 Please contact me with a trade-in quote. Thank you!
   `.trim();
 
-  const whatsappUrl = `https://wa.me/237651810593?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = `https://wa.me/19282742786?text=${encodeURIComponent(message)}`;
   window.open(whatsappUrl, '_blank');
 
   showNotification('Trade-in request sent! We will contact you shortly with an offer.', 'success');
