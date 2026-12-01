@@ -1094,7 +1094,7 @@ Please let me know availability and next steps.
 Thank you!
   `.trim();
 
-  const whatsappUrl = `https://wa.me/237651810593?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = `https://wa.me/19282742786?text=${encodeURIComponent(message)}`;
   window.open(whatsappUrl, '_blank');
 }
 
