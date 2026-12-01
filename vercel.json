@@ -1,12 +1,5 @@
 {
+  "framework": "vanilla",
   "buildCommand": "exit 0",
-  "outputDirectory": ".",
-  "framework": "static",
-  "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/$1"
-    }
-  ]
+  "public": "."
 }
