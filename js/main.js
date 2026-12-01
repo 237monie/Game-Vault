@@ -2,23 +2,25 @@
 
 /* ==================== API CONFIGURATION ==================== */
 const API_URL = 'http://localhost:5000/api';
-let PRODUCTS = []; // Will be populated from API
+// If PRODUCTS isn't defined from products.js, initialize it
+if (typeof PRODUCTS === 'undefined') {
+  var PRODUCTS = [];
+}
 
 async function loadProductsFromAPI() {
   try {
-    const response = await fetch(`${API_URL}/products`);
+    const response = await fetch(`${API_URL}/products`, { timeout: 3000 });
     const data = await response.json();
     if (data.success && data.data) {
       PRODUCTS = data.data;
       console.log(`Loaded ${PRODUCTS.length} products from backend`);
       return true;
     } else {
-      console.error('Failed to load products from API:', data);
+      console.log('Using products.js data - API not available');
       return false;
     }
   } catch (error) {
-    console.error('Error loading products from API:', error);
-    console.log('Note: Make sure the backend server is running on http://localhost:5000');
+    console.log('Using products.js data - Backend not running');
     return false;
   }
 }
@@ -1100,12 +1102,15 @@ Thank you!
 
 /* ==================== INIT PAGE ==================== */
 document.addEventListener('DOMContentLoaded', async () => {
-  // Load products from backend API first
+  // Try to load products from backend API first
   const productsLoaded = await loadProductsFromAPI();
 
-  if (!productsLoaded) {
-    console.warn('Could not load products from backend. Make sure the backend is running.');
-    showNotification('Backend not responding. Check if server is running on http://localhost:5000', 'error');
+  // If products still not loaded after API attempt, show error
+  if (PRODUCTS.length === 0) {
+    console.error('No products available!');
+    showNotification('Error: Could not load products', 'error');
+  } else if (!productsLoaded) {
+    console.log('Using client-side products.js data');
   }
 
   renderHeader();
