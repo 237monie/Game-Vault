@@ -135,9 +135,12 @@ export default function CartPage() {
                 <span className="text-accent-primary">{formatPrice(getTotalPrice())}</span>
               </div>
 
-              <button className="btn-primary w-full">
+              <Link
+                href="/checkout"
+                className="btn-primary w-full text-center"
+              >
                 Proceed to Checkout
-              </button>
+              </Link>
 
               <Link
                 href="/products"
