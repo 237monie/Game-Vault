@@ -8,6 +8,9 @@ import { formatPrice } from '@/utils/formatting'
 
 export default function CheckoutPage() {
   const [step, setStep] = useState<'shipping' | 'payment' | 'review'>('shipping')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [paymentMethod, setPaymentMethod] = useState('credit')
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -23,6 +26,89 @@ export default function CheckoutPage() {
   const getSubtotal = useCartStore((state) => state.getSubtotal)
   const getShippingCost = useCartStore((state) => state.getShippingCost)
   const getTotalPrice = useCartStore((state) => state.getTotalPrice)
+  const clearCart = useCartStore((state) => state.clearCart)
+
+  const validateShipping = (): boolean => {
+    if (!formData.fullName.trim()) {
+      setError('Full name is required')
+      return false
+    }
+    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      setError('Valid email is required')
+      return false
+    }
+    if (!formData.phone.trim()) {
+      setError('Phone number is required')
+      return false
+    }
+    if (!formData.address.trim()) {
+      setError('Street address is required')
+      return false
+    }
+    if (!formData.city.trim()) {
+      setError('City is required')
+      return false
+    }
+    if (!formData.state.trim()) {
+      setError('State/Province is required')
+      return false
+    }
+    if (!formData.postalCode.trim()) {
+      setError('Postal code is required')
+      return false
+    }
+    if (!formData.country.trim()) {
+      setError('Country is required')
+      return false
+    }
+    setError('')
+    return true
+  }
+
+  const handlePlaceOrder = async () => {
+    setLoading(true)
+    setError('')
+    try {
+      const orderId = 'ORD-' + Date.now().toString().slice(-8).toUpperCase()
+      const orderData = {
+        orderId,
+        ...formData,
+        items: items.map((item) => ({
+          name: item.product.name,
+          quantity: item.quantity,
+          price: item.product.price,
+        })),
+        subtotal: getSubtotal(),
+        shipping: getShippingCost(),
+        total: getTotalPrice(),
+      }
+
+      const res = await fetch('/api/orders/send-invoice', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderData),
+      })
+
+      if (!res.ok) {
+        throw new Error('Failed to process order')
+      }
+
+      const data = await res.json()
+      clearCart()
+
+      // Show success and redirect
+      alert(
+        `✓ Order placed successfully!\n\nOrder ID: #${orderId}\n\nAn invoice has been sent to ${formData.email}`
+      )
+      window.location.href = '/'
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Failed to place order. Please try again.'
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
 
   if (items.length === 0) {
     return (
@@ -167,8 +253,17 @@ export default function CheckoutPage() {
                     className="w-full glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
                   />
 
+                  {error && (
+                    <div className="bg-red-500/20 border border-red-500/50 rounded-lg p-3 text-red-400 text-sm">
+                      {error}
+                    </div>
+                  )}
                   <button
-                    onClick={() => setStep('payment')}
+                    onClick={() => {
+                      if (validateShipping()) {
+                        setStep('payment')
+                      }
+                    }}
                     className="btn-primary w-full"
                   >
                     Continue to Payment
@@ -193,7 +288,14 @@ export default function CheckoutPage() {
                       { id: 'zelle', label: 'Zelle', icon: '💸' },
                     ].map((method) => (
                       <label key={method.id} className="flex items-center p-4 glass-effect rounded-lg cursor-pointer hover:border-accent-primary/50 border border-white/10 transition-all">
-                        <input type="radio" name="payment" value={method.id} defaultChecked={method.id === 'credit'} className="w-4 h-4" />
+                        <input
+                          type="radio"
+                          name="payment"
+                          value={method.id}
+                          checked={paymentMethod === method.id}
+                          onChange={(e) => setPaymentMethod(e.target.value)}
+                          className="w-4 h-4"
+                        />
                         <span className="ml-3 text-lg">{method.icon}</span>
                         <span className="ml-3 font-semibold flex-1">{method.label}</span>
                       </label>
@@ -253,17 +355,21 @@ export default function CheckoutPage() {
                   </div>
 
                   <div className="bg-green-500/20 border border-green-500/50 rounded-lg p-4 text-green-400 text-sm">
-                    ✓ All information verified
+                    ✓ All information verified. Invoice will be sent to your email.
                   </div>
 
+                  {error && (
+                    <div className="bg-red-500/20 border border-red-500/50 rounded-lg p-3 text-red-400 text-sm">
+                      {error}
+                    </div>
+                  )}
+
                   <button
-                    onClick={() => {
-                      alert('Order placed successfully! Order #' + Math.floor(Math.random() * 100000))
-                      window.location.href = '/'
-                    }}
-                    className="btn-primary w-full"
+                    onClick={handlePlaceOrder}
+                    disabled={loading}
+                    className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Place Order
+                    {loading ? 'Processing Order...' : 'Place Order & Send Invoice'}
                   </button>
                 </motion.div>
               )}

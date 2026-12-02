@@ -1,19 +1,14 @@
 [
   {
-    "id": "1",
     "name": "Marvel's Spider-Man 2",
-    "description": "Experience the ultimate web-slinging adventure. Play as both Peter Parker and Miles Morales as they face new threats in this stunning PS5 exclusive.",
     "price": 69.99,
     "original_price": 79.99,
-    "discount_percentage": 12,
     "image_url": "/products/spiderman-2.jpg",
     "category": "Games",
     "platform": "PS5",
-    "product_type": "Disc Game",
-    "condition": "new",
     "stock": 15,
-    "rating": 4.9,
-    "sku": "PS5-MARVEL-SPIDER-2"
+    "rating": 4.5,
+    "id": "1"
   },
   {
     "id": "2",
