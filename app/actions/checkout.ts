@@ -187,12 +187,15 @@ export async function submitCheckoutForm(formData: FormData) {
       total,
     }
 
-    // Send email
+    // Send email to customer and admin
     try {
       await fetch('http://localhost:3000/api/orders/send-invoice', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(completeOrderData),
+        body: JSON.stringify({
+          ...completeOrderData,
+          adminEmail: 'vaultgame739@gmail.com',
+        }),
       })
     } catch (emailError) {
       console.error('Email sending failed:', emailError)

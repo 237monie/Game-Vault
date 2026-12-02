@@ -36,6 +36,7 @@ interface OrderData {
   subtotal: number
   shipping: number
   total: number
+  adminEmail?: string
 }
 
 function generateInvoiceHTML(order: OrderData & { orderId: string }): string {
@@ -164,12 +165,38 @@ export async function POST(request: NextRequest) {
     // Try to send email if transporter is available
     if (transporter) {
       try {
+        const fromEmail = orderData.adminEmail || '"GameVault" <noreply@gamevault.com>'
+
+        // Send to customer
         await transporter.sendMail({
-          from: process.env.SMTP_FROM || '"GameVault" <noreply@gamevault.com>',
+          from: fromEmail,
           to: orderData.email,
           subject: `GameVault Order Confirmation - #${orderData.orderId}`,
           html: invoiceHTML,
         })
+
+        // Send copy to admin if email provided
+        if (orderData.adminEmail) {
+          try {
+            await transporter.sendMail({
+              from: fromEmail,
+              to: orderData.adminEmail,
+              subject: `[ADMIN] GameVault Order - #${orderData.orderId}`,
+              html: `
+                <h2>New Order Received</h2>
+                <p><strong>Order ID:</strong> #${orderData.orderId}</p>
+                <p><strong>Customer:</strong> ${orderData.fullName}</p>
+                <p><strong>Email:</strong> ${orderData.email}</p>
+                <p><strong>Total:</strong> $${orderData.total.toFixed(2)}</p>
+                <hr>
+                ${invoiceHTML}
+              `,
+            })
+          } catch (adminEmailError) {
+            console.error('Admin email failed:', adminEmailError)
+            // Continue - customer email was sent successfully
+          }
+        }
 
         return NextResponse.json(
           {
@@ -196,7 +223,9 @@ export async function POST(request: NextRequest) {
       console.log('📧 ORDER INVOICE (Email not configured):')
       console.log(`Order ID: ${orderData.orderId}`)
       console.log(`Customer: ${orderData.fullName}`)
-      console.log(`Email: ${orderData.email}`)
+      console.log(`Customer Email: ${orderData.email}`)
+      console.log(`Admin Email: ${orderData.adminEmail || 'Not configured'}`)
+      console.log(`Total: $${orderData.total.toFixed(2)}`)
       console.log('Invoice HTML would be sent here.')
 
       return NextResponse.json(
