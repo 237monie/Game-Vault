@@ -38,9 +38,19 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
       >
         {/* Product Image */}
         <div className="relative h-48 bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center overflow-hidden">
-          <div className="text-6xl group-hover:scale-110 transition-transform duration-300">
-            📦
-          </div>
+          <img
+            src={product.image_url}
+            alt={product.name}
+            className="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform duration-300"
+            onError={(e) => {
+              const img = e.target as HTMLImageElement
+              img.style.display = 'none'
+              const fallback = document.createElement('div')
+              fallback.className = 'text-6xl'
+              fallback.textContent = '📦'
+              img.parentElement?.appendChild(fallback)
+            }}
+          />
 
           {product.discount_percentage && product.discount_percentage > 0 && (
             <div className="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-lg font-bold text-sm">

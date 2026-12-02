@@ -2,12 +2,21 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { useProducts } from '@/hooks/useProducts'
+import { ProductCard } from '@/components/products/ProductCard'
 
 export default function ProductsPage() {
   const [filters, setFilters] = useState({
     platform: 'all',
     category: 'all',
     priceRange: [0, 1000],
+  })
+
+  const { products, loading } = useProducts({
+    platform: filters.platform === 'all' ? undefined : filters.platform,
+    category: filters.category === 'all' ? undefined : filters.category,
+    minPrice: filters.priceRange[0],
+    maxPrice: filters.priceRange[1],
   })
 
   return (
@@ -102,19 +111,51 @@ export default function ProductsPage() {
 
           {/* Products Grid */}
           <div className="lg:col-span-3">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="text-center py-20 glass-effect rounded-2xl"
-            >
-              <p className="text-text-secondary text-lg">
-                Products will be loaded from the database in Phase 4
-              </p>
-              <p className="text-text-secondary text-sm mt-2">
-                Currently setting up Supabase integration
-              </p>
-            </motion.div>
+            {loading ? (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="text-center py-20 glass-effect rounded-2xl"
+              >
+                <p className="text-text-secondary text-lg">Loading products...</p>
+              </motion.div>
+            ) : products.length === 0 ? (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="text-center py-20 glass-effect rounded-2xl"
+              >
+                <p className="text-text-secondary text-lg">No products found</p>
+                <p className="text-text-secondary text-sm mt-2">Try adjusting your filters</p>
+              </motion.div>
+            ) : (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+                {products.map((product, index) => (
+                  <motion.div
+                    key={product.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                  >
+                    <ProductCard product={product} />
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
+
+            {!loading && products.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-8 text-center text-text-secondary"
+              >
+                <p>Showing {products.length} products</p>
+              </motion.div>
+            )}
           </div>
         </div>
       </div>
