@@ -3,8 +3,6 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Star, ShoppingCart } from 'lucide-react'
-import { useCartStore } from '@/store/cartStore'
-import { useState } from 'react'
 
 // Placeholder component - will be replaced with actual product data
 interface Product {
@@ -23,8 +21,6 @@ const placeholderProducts: Product[] = [
 ]
 
 export function BestSellers() {
-  const [selectedProduct, setSelectedProduct] = useState<string | null>(null)
-
   return (
     <section className="py-20 bg-background-secondary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -90,11 +86,7 @@ export function BestSellers() {
 
                 {/* Buttons */}
                 <div className="flex gap-2 pt-2">
-                  <button
-                    className="flex-1 btn-secondary text-sm flex items-center justify-center space-x-2"
-                    onMouseEnter={() => setSelectedProduct(product.id)}
-                    onMouseLeave={() => setSelectedProduct(null)}
-                  >
+                  <button className="flex-1 btn-secondary text-sm flex items-center justify-center space-x-2">
                     <ShoppingCart className="w-4 h-4" />
                     <span>Add</span>
                   </button>

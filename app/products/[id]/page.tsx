@@ -14,6 +14,7 @@ interface ProductDetailsPageProps {
 export default function ProductDetailsPage({ params }: ProductDetailsPageProps) {
   const [quantity, setQuantity] = useState(1)
   const [isWishlisted, setIsWishlisted] = useState(false)
+  const productId = params.id
 
   return (
     <div className="pt-20 pb-20 bg-background-primary min-h-screen">
@@ -51,7 +52,7 @@ export default function ProductDetailsPage({ params }: ProductDetailsPageProps) 
                 PlayStation 5
               </span>
               <h1 className="text-5xl font-bold mb-4">
-                Product Details
+                Product Details {productId && `(ID: ${productId})`}
               </h1>
               <p className="text-text-secondary text-lg">
                 Product details will load from the database in Phase 4
