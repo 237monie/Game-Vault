@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { Search, ShoppingCart, User, Menu, X } from 'lucide-react'
+import { Search, ShoppingCart, User, Menu, X, Settings } from 'lucide-react'
 import { useCartStore } from '@/store/cartStore'
 
 export function Navbar() {
@@ -52,6 +52,14 @@ export function Navbar() {
             </button>
 
             <Link
+              href="/admin"
+              className="hidden sm:flex p-2 rounded-lg hover:bg-white/10 transition-colors"
+              title="Admin Dashboard"
+            >
+              <Settings className="w-5 h-5" />
+            </Link>
+
+            <Link
               href="/account"
               className="hidden sm:flex p-2 rounded-lg hover:bg-white/10 transition-colors"
             >
@@ -93,14 +101,23 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="pt-4 border-t border-white/10 flex space-x-4">
-              <button className="flex-1 p-2 rounded-lg hover:bg-white/10 transition-colors flex items-center justify-center space-x-2">
+            <div className="pt-4 border-t border-white/10 flex flex-col space-y-2">
+              <button className="p-2 rounded-lg hover:bg-white/10 transition-colors flex items-center justify-center space-x-2">
                 <Search className="w-4 h-4" />
                 <span className="text-sm">Search</span>
               </button>
               <Link
+                href="/admin"
+                className="p-2 rounded-lg hover:bg-white/10 transition-colors flex items-center justify-center space-x-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <Settings className="w-4 h-4" />
+                <span className="text-sm">Admin</span>
+              </Link>
+              <Link
                 href="/account"
-                className="flex-1 p-2 rounded-lg hover:bg-white/10 transition-colors flex items-center justify-center space-x-2"
+                className="p-2 rounded-lg hover:bg-white/10 transition-colors flex items-center justify-center space-x-2"
+                onClick={() => setIsMenuOpen(false)}
               >
                 <User className="w-4 h-4" />
                 <span className="text-sm">Account</span>
