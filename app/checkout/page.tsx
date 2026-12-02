@@ -197,65 +197,54 @@ export default function CheckoutPage() {
                 >
                   <h2 className="text-2xl font-bold">Select Payment Method</h2>
 
-                  <div className="space-y-3">
-                    {[
-                      { id: 'credit', label: 'Credit Card', icon: '💳' },
-                      { id: 'apple', label: 'Apple Pay', icon: '🍎' },
-                      { id: 'cashapp', label: 'CashApp', icon: '💰' },
-                      { id: 'chime', label: 'Chime', icon: '🏦' },
-                      { id: 'zelle', label: 'Zelle', icon: '💸' },
-                    ].map((method) => (
-                      <label
-                        key={method.id}
-                        className="flex items-center p-4 glass-effect rounded-lg cursor-pointer hover:border-accent-primary/50 border border-white/10 transition-all"
+                  <div className="space-y-4">
+                    <label className="block">
+                      <span className="text-text-primary font-semibold mb-2 block">Payment Method</span>
+                      <select
+                        name="paymentMethod"
+                        value={paymentMethod}
+                        onChange={(e) => setPaymentMethod(e.target.value)}
+                        required
+                        className="w-full glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary"
                       >
-                        <input
-                          type="radio"
-                          name="paymentMethod"
-                          value={method.id}
-                          checked={paymentMethod === method.id}
-                          onChange={(e) => setPaymentMethod(e.target.value)}
-                          required
-                          className="w-4 h-4"
-                        />
-                        <span className="ml-3 text-lg">{method.icon}</span>
-                        <span className="ml-3 font-semibold flex-1">{method.label}</span>
-                      </label>
-                    ))}
-                  </div>
+                        <option value="">-- Select a Payment Method --</option>
+                        <option value="credit">💳 Credit Card</option>
+                        <option value="apple">🍎 Apple Pay</option>
+                        <option value="cashapp">💰 CashApp</option>
+                        <option value="chime">🏦 Chime</option>
+                        <option value="zelle">💸 Zelle</option>
+                      </select>
+                    </label>
 
-                  <div className="pt-4 space-y-3">
-                    <input
-                      type="text"
-                      placeholder="Cardholder Name"
-                      className="w-full glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Card Number"
-                      maxLength={19}
-                      className="w-full glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
-                    />
-                    <div className="grid grid-cols-2 gap-3">
-                      <input
-                        type="text"
-                        placeholder="MM/YY"
-                        maxLength={5}
-                        className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
-                      />
-                      <input
-                        type="text"
-                        placeholder="CVV"
-                        maxLength={4}
-                        className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
-                      />
-                    </div>
+                    {paymentMethod && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="bg-accent-primary/10 border border-accent-primary/30 rounded-lg p-4"
+                      >
+                        <p className="text-text-primary">
+                          <span className="font-semibold">Selected:</span> {
+                            {
+                              credit: '💳 Credit Card',
+                              apple: '🍎 Apple Pay',
+                              cashapp: '💰 CashApp',
+                              chime: '🏦 Chime',
+                              zelle: '💸 Zelle',
+                            }[paymentMethod]
+                          }
+                        </p>
+                        <p className="text-text-secondary text-sm mt-2">
+                          You will complete payment on the next step.
+                        </p>
+                      </motion.div>
+                    )}
                   </div>
 
                   <button
                     type="button"
-                    onClick={() => setStep('review')}
-                    className="btn-primary w-full"
+                    onClick={() => paymentMethod && setStep('review')}
+                    disabled={!paymentMethod}
+                    className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Continue to Review
                   </button>
