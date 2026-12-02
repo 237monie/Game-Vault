@@ -26,6 +26,8 @@ export default function AdminDashboard() {
   const [password, setPassword] = useState('')
   const [loginError, setLoginError] = useState('')
   const [message, setMessage] = useState('')
+  const [imagePreview, setImagePreview] = useState<string>('')
+  const [uploading, setUploading] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
     price: '',
@@ -148,6 +150,35 @@ export default function AdminDashboard() {
     }
   }
 
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    setUploading(true)
+    try {
+      const formDataToSend = new FormData()
+      formDataToSend.append('file', file)
+
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formDataToSend,
+      })
+
+      if (res.ok) {
+        const data = await res.json()
+        setFormData({ ...formData, image_url: data.url })
+        setImagePreview(data.url)
+        setMessage('Image uploaded successfully!')
+        setTimeout(() => setMessage(''), 2000)
+      }
+    } catch (error) {
+      console.error('Upload failed:', error)
+      setMessage('Image upload failed')
+    } finally {
+      setUploading(false)
+    }
+  }
+
   const handleEdit = (product: Product) => {
     setFormData({
       name: product.name,
@@ -158,6 +189,7 @@ export default function AdminDashboard() {
       platform: product.platform,
       stock: product.stock.toString(),
     })
+    setImagePreview(product.image_url)
     setEditingId(product.id)
     setShowAddForm(true)
   }
@@ -172,6 +204,7 @@ export default function AdminDashboard() {
       platform: 'PS5',
       stock: '',
     })
+    setImagePreview('')
     setShowAddForm(false)
     setEditingId(null)
   }
@@ -363,17 +396,33 @@ export default function AdminDashboard() {
                 </select>
               </div>
 
-              {/* Image URL */}
+              {/* Image Upload */}
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium mb-2">Image URL</label>
-                <input
-                  type="text"
-                  value={formData.image_url}
-                  onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-                  className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-text-primary placeholder-text-secondary focus:outline-none focus:border-accent-primary"
-                  placeholder="/products/product-name.jpg"
-                  required
-                />
+                <label className="block text-sm font-medium mb-2">Product Image</label>
+                <div className="flex gap-4">
+                  <div className="flex-1">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      disabled={uploading}
+                      className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-text-primary focus:outline-none focus:border-accent-primary cursor-pointer disabled:opacity-50"
+                    />
+                    <p className="text-xs text-text-secondary mt-1">JPG, PNG, WebP (Max 5MB)</p>
+                  </div>
+                  {imagePreview && (
+                    <div className="w-24 h-24 rounded-lg overflow-hidden border border-white/20">
+                      <img
+                        src={imagePreview}
+                        alt="Preview"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
+                </div>
+                {!formData.image_url && (
+                  <p className="text-red-400 text-sm mt-2">Image is required</p>
+                )}
               </div>
 
               {/* Submit Button */}
