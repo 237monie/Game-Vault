@@ -5,110 +5,20 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useCartStore } from '@/store/cartStore'
 import { formatPrice } from '@/utils/formatting'
+import { submitCheckoutForm } from '@/app/actions/checkout'
 
 export default function CheckoutPage() {
   const [step, setStep] = useState<'shipping' | 'payment' | 'review'>('shipping')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [paymentMethod, setPaymentMethod] = useState('credit')
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    country: '',
-    state: '',
-    city: '',
-    address: '',
-    postalCode: '',
-  })
+  const [submitted, setSubmitted] = useState(false)
 
   const items = useCartStore((state) => state.items)
   const getSubtotal = useCartStore((state) => state.getSubtotal)
   const getShippingCost = useCartStore((state) => state.getShippingCost)
   const getTotalPrice = useCartStore((state) => state.getTotalPrice)
   const clearCart = useCartStore((state) => state.clearCart)
-
-  const validateShipping = (): boolean => {
-    if (!formData.fullName.trim()) {
-      setError('Full name is required')
-      return false
-    }
-    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      setError('Valid email is required')
-      return false
-    }
-    if (!formData.phone.trim()) {
-      setError('Phone number is required')
-      return false
-    }
-    if (!formData.address.trim()) {
-      setError('Street address is required')
-      return false
-    }
-    if (!formData.city.trim()) {
-      setError('City is required')
-      return false
-    }
-    if (!formData.state.trim()) {
-      setError('State/Province is required')
-      return false
-    }
-    if (!formData.postalCode.trim()) {
-      setError('Postal code is required')
-      return false
-    }
-    if (!formData.country.trim()) {
-      setError('Country is required')
-      return false
-    }
-    setError('')
-    return true
-  }
-
-  const handlePlaceOrder = async () => {
-    setLoading(true)
-    setError('')
-    try {
-      const orderId = 'ORD-' + Date.now().toString().slice(-8).toUpperCase()
-      const orderData = {
-        orderId,
-        ...formData,
-        items: items.map((item) => ({
-          name: item.product.name,
-          quantity: item.quantity,
-          price: item.product.price,
-        })),
-        subtotal: getSubtotal(),
-        shipping: getShippingCost(),
-        total: getTotalPrice(),
-      }
-
-      const res = await fetch('/api/orders/send-invoice', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(orderData),
-      })
-
-      if (!res.ok) {
-        throw new Error('Failed to process order')
-      }
-
-      const data = await res.json()
-      clearCart()
-
-      // Show success and redirect
-      alert(
-        `✓ Order placed successfully!\n\nOrder ID: #${orderId}\n\nAn invoice has been sent to ${formData.email}`
-      )
-      window.location.href = '/'
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Failed to place order. Please try again.'
-      )
-    } finally {
-      setLoading(false)
-    }
-  }
 
   if (items.length === 0) {
     return (
@@ -126,6 +36,32 @@ export default function CheckoutPage() {
         </div>
       </div>
     )
+  }
+
+  const handleFormSubmit = async (formData: FormData) => {
+    setLoading(true)
+    setError('')
+
+    try {
+      const result = await submitCheckoutForm(formData)
+
+      if (result.success) {
+        setSubmitted(true)
+        clearCart()
+        setTimeout(() => {
+          alert(
+            `✓ Order placed successfully!\n\nOrder ID: #${result.orderId}\n\nAn invoice has been sent to ${result.email}`
+          )
+          window.location.href = '/'
+        }, 500)
+      } else {
+        setError(result.error || 'Failed to process order')
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -160,7 +96,10 @@ export default function CheckoutPage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <form
+            action={handleFormSubmit}
+            className="grid grid-cols-1 lg:grid-cols-3 gap-8"
+          >
             {/* Main Content */}
             <div className="lg:col-span-2">
               {step === 'shipping' && (
@@ -174,83 +113,64 @@ export default function CheckoutPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input
                       type="text"
+                      name="fullName"
                       placeholder="Full Name"
-                      value={formData.fullName}
-                      onChange={(e) =>
-                        setFormData({ ...formData, fullName: e.target.value })
-                      }
-                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                      required
+                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                     />
                     <input
                       type="email"
+                      name="email"
                       placeholder="Email"
-                      value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
-                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                      required
+                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                     />
                     <input
                       type="tel"
+                      name="phone"
                       placeholder="Phone Number"
-                      value={formData.phone}
-                      onChange={(e) =>
-                        setFormData({ ...formData, phone: e.target.value })
-                      }
-                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors sm:col-span-2"
+                      required
+                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary sm:col-span-2"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input
                       type="text"
+                      name="country"
                       placeholder="Country"
-                      value={formData.country}
-                      onChange={(e) =>
-                        setFormData({ ...formData, country: e.target.value })
-                      }
-                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                      required
+                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                     />
                     <input
                       type="text"
+                      name="state"
                       placeholder="State/Province"
-                      value={formData.state}
-                      onChange={(e) =>
-                        setFormData({ ...formData, state: e.target.value })
-                      }
-                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                      required
+                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                     />
                     <input
                       type="text"
+                      name="city"
                       placeholder="City"
-                      value={formData.city}
-                      onChange={(e) =>
-                        setFormData({ ...formData, city: e.target.value })
-                      }
-                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                      required
+                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                     />
                     <input
                       type="text"
+                      name="postalCode"
                       placeholder="ZIP/Postal Code"
-                      value={formData.postalCode}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          postalCode: e.target.value,
-                        })
-                      }
-                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                      required
+                      className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                     />
                   </div>
 
                   <input
                     type="text"
+                    name="address"
                     placeholder="Street Address"
-                    value={formData.address}
-                    onChange={(e) =>
-                      setFormData({ ...formData, address: e.target.value })
-                    }
-                    className="w-full glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                    required
+                    className="w-full glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                   />
 
                   {error && (
@@ -258,12 +178,10 @@ export default function CheckoutPage() {
                       {error}
                     </div>
                   )}
+
                   <button
-                    onClick={() => {
-                      if (validateShipping()) {
-                        setStep('payment')
-                      }
-                    }}
+                    type="button"
+                    onClick={() => setStep('payment')}
                     className="btn-primary w-full"
                   >
                     Continue to Payment
@@ -287,13 +205,17 @@ export default function CheckoutPage() {
                       { id: 'chime', label: 'Chime', icon: '🏦' },
                       { id: 'zelle', label: 'Zelle', icon: '💸' },
                     ].map((method) => (
-                      <label key={method.id} className="flex items-center p-4 glass-effect rounded-lg cursor-pointer hover:border-accent-primary/50 border border-white/10 transition-all">
+                      <label
+                        key={method.id}
+                        className="flex items-center p-4 glass-effect rounded-lg cursor-pointer hover:border-accent-primary/50 border border-white/10 transition-all"
+                      >
                         <input
                           type="radio"
-                          name="payment"
+                          name="paymentMethod"
                           value={method.id}
                           checked={paymentMethod === method.id}
                           onChange={(e) => setPaymentMethod(e.target.value)}
+                          required
                           className="w-4 h-4"
                         />
                         <span className="ml-3 text-lg">{method.icon}</span>
@@ -306,31 +228,32 @@ export default function CheckoutPage() {
                     <input
                       type="text"
                       placeholder="Cardholder Name"
-                      className="w-full glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                      className="w-full glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                     />
                     <input
                       type="text"
                       placeholder="Card Number"
                       maxLength={19}
-                      className="w-full glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                      className="w-full glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                     />
                     <div className="grid grid-cols-2 gap-3">
                       <input
                         type="text"
                         placeholder="MM/YY"
                         maxLength={5}
-                        className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                        className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                       />
                       <input
                         type="text"
                         placeholder="CVV"
                         maxLength={4}
-                        className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                        className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                       />
                     </div>
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => setStep('review')}
                     className="btn-primary w-full"
                   >
@@ -345,12 +268,17 @@ export default function CheckoutPage() {
                   animate={{ opacity: 1 }}
                   className="glass-effect rounded-2xl p-8 space-y-6"
                 >
-                  <h2 className="text-2xl font-bold">Order Summary</h2>
+                  <h2 className="text-2xl font-bold">Order Review</h2>
 
                   <div className="space-y-4 border-t border-white/10 pt-6">
                     <div className="text-sm space-y-2">
-                      <p><span className="text-text-secondary">Shipping:</span> {formData.address}, {formData.city}, {formData.state} {formData.postalCode}</p>
-                      <p><span className="text-text-secondary">Payment:</span> Card ending in ****</p>
+                      <p>
+                        <span className="text-text-secondary">Shipping:</span> Check your
+                        shipping details above
+                      </p>
+                      <p>
+                        <span className="text-text-secondary">Payment:</span> {paymentMethod}
+                      </p>
                     </div>
                   </div>
 
@@ -364,9 +292,25 @@ export default function CheckoutPage() {
                     </div>
                   )}
 
+                  {/* Hidden fields for order data */}
+                  <input
+                    type="hidden"
+                    name="items"
+                    value={JSON.stringify(
+                      items.map((item) => ({
+                        name: item.product.name,
+                        quantity: item.quantity,
+                        price: item.product.price,
+                      }))
+                    )}
+                  />
+                  <input type="hidden" name="subtotal" value={getSubtotal().toString()} />
+                  <input type="hidden" name="shipping" value={getShippingCost().toString()} />
+                  <input type="hidden" name="total" value={getTotalPrice().toString()} />
+
                   <button
-                    onClick={handlePlaceOrder}
-                    disabled={loading}
+                    type="submit"
+                    disabled={loading || submitted}
                     className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {loading ? 'Processing Order...' : 'Place Order & Send Invoice'}
@@ -413,12 +357,10 @@ export default function CheckoutPage() {
 
               <div className="border-t border-white/10 pt-6 flex justify-between text-xl font-bold">
                 <span>Total</span>
-                <span className="text-accent-primary">
-                  {formatPrice(getTotalPrice())}
-                </span>
+                <span className="text-accent-primary">{formatPrice(getTotalPrice())}</span>
               </div>
             </motion.div>
-          </div>
+          </form>
         </motion.div>
       </div>
     </div>
