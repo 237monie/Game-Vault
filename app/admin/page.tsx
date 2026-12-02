@@ -47,9 +47,10 @@ export default function AdminDashboard() {
     try {
       const res = await fetch('/api/products')
       const data = await res.json()
-      setProducts(data)
+      setProducts(Array.isArray(data) ? data : [])
     } catch (error) {
       console.error('Failed to fetch products:', error)
+      setProducts([])
     } finally {
       setLoading(false)
     }
@@ -211,11 +212,6 @@ export default function AdminDashboard() {
             </button>
           </form>
 
-          <div className="mt-6 p-4 bg-white/5 rounded-lg">
-            <p className="text-xs text-text-secondary">
-              💡 Demo password: <code className="text-accent-primary">admin123</code>
-            </p>
-          </div>
         </motion.div>
       </div>
     )
