@@ -139,7 +139,7 @@ export function Reviews() {
         return updated.slice(-6)
       })
       currentIndex++
-    }, 2000) // Add new review every 2 seconds
+    }, 5000) // Add new review every 5 seconds
 
     return () => clearInterval(intervalId)
   }, [])
