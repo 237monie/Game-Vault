@@ -17,20 +17,28 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
   const [isAdding, setIsAdding] = useState(false)
   const addItem = useCartStore((state) => state.addItem)
 
-  const handleAddToCart = async (e: React.MouseEvent) => {
+  const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault()
+    e.stopPropagation()
     setIsAdding(true)
 
     try {
       addItem(product, 1)
-      // Could add a toast notification here
+      alert(`${product.name} added to cart!`)
     } finally {
       setIsAdding(false)
     }
   }
 
+  const handleBuyNow = (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    addItem(product, 1)
+    window.location.href = '/checkout'
+  }
+
   return (
-    <Link href={`/products/${product.id}`}>
+    <div>
       <motion.div
         whileHover={{ y: -4 }}
         transition={{ duration: 0.3 }}
@@ -115,21 +123,32 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
           </div>
 
           {/* Buttons */}
-          <div className="flex gap-2 pt-2">
+          <div className="flex flex-col gap-2 pt-2">
             <button
               onClick={handleAddToCart}
               disabled={product.stock === 0 || isAdding}
               className="flex-1 btn-secondary text-sm flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <ShoppingCart className="w-4 h-4" />
-              <span>{isAdding ? 'Adding...' : 'Add'}</span>
+              <span>{isAdding ? 'Adding...' : 'Add to Cart'}</span>
             </button>
-            <button className="flex-1 btn-outline text-sm">
-              View
+            <button
+              onClick={handleBuyNow}
+              disabled={product.stock === 0}
+              className="flex-1 btn-primary text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Buy Now
             </button>
+            <Link
+              href={`/products/${product.id}`}
+              className="flex-1 btn-outline text-sm text-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              Details
+            </Link>
           </div>
         </div>
       </motion.div>
-    </Link>
+    </div>
   )
 }

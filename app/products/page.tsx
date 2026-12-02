@@ -1,16 +1,30 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { useProducts } from '@/hooks/useProducts'
 import { ProductCard } from '@/components/products/ProductCard'
 
-export default function ProductsPage() {
+function ProductsContent() {
+  const searchParams = useSearchParams()
   const [filters, setFilters] = useState({
     platform: 'all',
     category: 'all',
     priceRange: [0, 1000],
   })
+
+  useEffect(() => {
+    const platform = searchParams.get('platform')
+    const category = searchParams.get('category')
+    const discount = searchParams.get('discount')
+
+    setFilters({
+      platform: platform || 'all',
+      category: category || 'all',
+      priceRange: discount === 'true' ? [0, 1000] : [0, 1000],
+    })
+  }, [searchParams])
 
   const { products, loading } = useProducts({
     platform: filters.platform === 'all' ? undefined : filters.platform,
@@ -160,5 +174,13 @@ export default function ProductsPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense fallback={<div className="pt-20 pb-20 bg-background-primary min-h-screen flex items-center justify-center"><p>Loading...</p></div>}>
+      <ProductsContent />
+    </Suspense>
   )
 }

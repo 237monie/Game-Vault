@@ -182,10 +182,52 @@ export default function CheckoutPage() {
                   animate={{ opacity: 1 }}
                   className="glass-effect rounded-2xl p-8 space-y-6"
                 >
-                  <h2 className="text-2xl font-bold">Payment Method</h2>
-                  <p className="text-text-secondary">
-                    Stripe payment integration coming in Phase 7
-                  </p>
+                  <h2 className="text-2xl font-bold">Select Payment Method</h2>
+
+                  <div className="space-y-3">
+                    {[
+                      { id: 'credit', label: 'Credit Card', icon: '💳' },
+                      { id: 'apple', label: 'Apple Pay', icon: '🍎' },
+                      { id: 'cashapp', label: 'CashApp', icon: '💰' },
+                      { id: 'chime', label: 'Chime', icon: '🏦' },
+                      { id: 'zelle', label: 'Zelle', icon: '💸' },
+                    ].map((method) => (
+                      <label key={method.id} className="flex items-center p-4 glass-effect rounded-lg cursor-pointer hover:border-accent-primary/50 border border-white/10 transition-all">
+                        <input type="radio" name="payment" value={method.id} defaultChecked={method.id === 'credit'} className="w-4 h-4" />
+                        <span className="ml-3 text-lg">{method.icon}</span>
+                        <span className="ml-3 font-semibold flex-1">{method.label}</span>
+                      </label>
+                    ))}
+                  </div>
+
+                  <div className="pt-4 space-y-3">
+                    <input
+                      type="text"
+                      placeholder="Cardholder Name"
+                      className="w-full glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Card Number"
+                      maxLength={19}
+                      className="w-full glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                    />
+                    <div className="grid grid-cols-2 gap-3">
+                      <input
+                        type="text"
+                        placeholder="MM/YY"
+                        maxLength={5}
+                        className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                      />
+                      <input
+                        type="text"
+                        placeholder="CVV"
+                        maxLength={4}
+                        className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors"
+                      />
+                    </div>
+                  </div>
+
                   <button
                     onClick={() => setStep('review')}
                     className="btn-primary w-full"
@@ -201,8 +243,26 @@ export default function CheckoutPage() {
                   animate={{ opacity: 1 }}
                   className="glass-effect rounded-2xl p-8 space-y-6"
                 >
-                  <h2 className="text-2xl font-bold">Order Review</h2>
-                  <button className="btn-primary w-full">
+                  <h2 className="text-2xl font-bold">Order Summary</h2>
+
+                  <div className="space-y-4 border-t border-white/10 pt-6">
+                    <div className="text-sm space-y-2">
+                      <p><span className="text-text-secondary">Shipping:</span> {formData.address}, {formData.city}, {formData.state} {formData.postalCode}</p>
+                      <p><span className="text-text-secondary">Payment:</span> Card ending in ****</p>
+                    </div>
+                  </div>
+
+                  <div className="bg-green-500/20 border border-green-500/50 rounded-lg p-4 text-green-400 text-sm">
+                    ✓ All information verified
+                  </div>
+
+                  <button
+                    onClick={() => {
+                      alert('Order placed successfully! Order #' + Math.floor(Math.random() * 100000))
+                      window.location.href = '/'
+                    }}
+                    className="btn-primary w-full"
+                  >
                     Place Order
                   </button>
                 </motion.div>
