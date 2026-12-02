@@ -460,7 +460,14 @@ export default function AdminDashboard() {
                   </tr>
                 </thead>
                 <tbody>
-                  {products.map((product) => (
+                  {products.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="px-6 py-8 text-center text-text-secondary">
+                        No products found. Click "Add Product" to create one.
+                      </td>
+                    </tr>
+                  ) : (
+                    products.map((product) => (
                     <tr key={product.id} className="border-b border-white/5 hover:bg-white/5 transition-colors">
                       <td className="px-6 py-4 font-medium">{product.name}</td>
                       <td className="px-6 py-4 text-text-secondary">{product.platform}</td>
@@ -490,7 +497,8 @@ export default function AdminDashboard() {
                         </div>
                       </td>
                     </tr>
-                  ))}
+                  ))
+                  )}
                 </tbody>
               </table>
             </div>
