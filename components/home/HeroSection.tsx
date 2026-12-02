@@ -71,14 +71,14 @@ export function HeroSection() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative h-96 lg:h-full"
+            className="relative h-96 lg:h-full rounded-3xl overflow-hidden"
           >
-            <div className="absolute inset-0 glass-effect rounded-3xl overflow-hidden flex items-center justify-center">
-              <div className="text-center space-y-4">
-                <div className="text-6xl">🎮</div>
-                <p className="text-text-secondary">Premium Gaming Experience</p>
-              </div>
-            </div>
+            <img
+              src="/products/hero-banner.jpg"
+              alt="Gaming Hero"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background-primary/40 to-transparent" />
             {/* Floating elements */}
             <motion.div
               animate={{ y: [0, -20, 0] }}

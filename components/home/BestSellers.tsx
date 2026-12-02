@@ -3,24 +3,36 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Star, ShoppingCart } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
-// Placeholder component - will be replaced with actual product data
 interface Product {
   id: string
   name: string
   price: number
   rating: number
-  image: string
+  image_url: string
 }
 
-const placeholderProducts: Product[] = [
-  { id: '1', name: 'PlayStation 5 Slim', price: 499.99, rating: 4.8, image: '🎮' },
-  { id: '2', name: 'Xbox Series X', price: 499.99, rating: 4.7, image: '🎮' },
-  { id: '3', name: 'Nintendo Switch OLED', price: 349.99, rating: 4.6, image: '🎮' },
-  { id: '4', name: 'Gaming Headset Pro', price: 199.99, rating: 4.5, image: '🎧' },
-]
-
 export function BestSellers() {
+  const [products, setProducts] = useState<Product[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const res = await fetch('/api/products?maxPrice=500')
+        const data = await res.json()
+        setProducts(data.slice(0, 4))
+      } catch (error) {
+        console.error('Failed to fetch products:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchProducts()
+  }, [])
+
   return (
     <section className="py-20 bg-background-secondary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,66 +52,72 @@ export function BestSellers() {
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {placeholderProducts.map((product, index) => (
-            <motion.div
-              key={product.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="glass-card-hover group overflow-hidden"
-            >
-              {/* Product Image */}
-              <div className="relative h-48 bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center overflow-hidden">
-                <div className="text-6xl group-hover:scale-110 transition-transform duration-300">
-                  {product.image}
-                </div>
-              </div>
-
-              {/* Product Info */}
-              <div className="p-4 space-y-3">
-                <h3 className="font-semibold text-lg line-clamp-2 group-hover:text-accent-primary transition-colors">
-                  {product.name}
-                </h3>
-
-                {/* Rating */}
-                <div className="flex items-center space-x-1">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`w-4 h-4 ${
-                        i < Math.floor(product.rating)
-                          ? 'fill-accent-primary text-accent-primary'
-                          : 'text-text-secondary'
-                      }`}
-                    />
-                  ))}
-                  <span className="text-xs text-text-secondary ml-1">({product.rating})</span>
+          {loading ? (
+            <div className="col-span-full text-center text-text-secondary">Loading...</div>
+          ) : (
+            products.map((product, index) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className="glass-card-hover group overflow-hidden"
+              >
+                {/* Product Image */}
+                <div className="relative h-48 bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center overflow-hidden">
+                  <img
+                    src={product.image_url}
+                    alt={product.name}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                  />
                 </div>
 
-                {/* Price */}
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-accent-primary">
-                    ${product.price}
-                  </span>
-                </div>
+                {/* Product Info */}
+                <div className="p-4 space-y-3">
+                  <h3 className="font-semibold text-lg line-clamp-2 group-hover:text-accent-primary transition-colors">
+                    {product.name}
+                  </h3>
 
-                {/* Buttons */}
-                <div className="flex gap-2 pt-2">
-                  <button className="flex-1 btn-secondary text-sm flex items-center justify-center space-x-2">
-                    <ShoppingCart className="w-4 h-4" />
-                    <span>Add</span>
-                  </button>
-                  <Link
-                    href={`/products/${product.id}`}
-                    className="flex-1 btn-outline text-sm"
-                  >
-                    View
-                  </Link>
+                  {/* Rating */}
+                  <div className="flex items-center space-x-1">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`w-4 h-4 ${
+                          i < Math.floor(product.rating)
+                            ? 'fill-accent-primary text-accent-primary'
+                            : 'text-text-secondary'
+                        }`}
+                      />
+                    ))}
+                    <span className="text-xs text-text-secondary ml-1">({product.rating})</span>
+                  </div>
+
+                  {/* Price */}
+                  <div className="flex items-center justify-between">
+                    <span className="text-2xl font-bold text-accent-primary">
+                      ${product.price}
+                    </span>
+                  </div>
+
+                  {/* Buttons */}
+                  <div className="flex gap-2 pt-2">
+                    <button className="flex-1 btn-secondary text-sm flex items-center justify-center space-x-2">
+                      <ShoppingCart className="w-4 h-4" />
+                      <span>Add</span>
+                    </button>
+                    <Link
+                      href={`/products/${product.id}`}
+                      className="flex-1 btn-outline text-sm"
+                    >
+                      View
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            ))
+          )}
         </div>
 
         <motion.div
