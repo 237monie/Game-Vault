@@ -49,7 +49,8 @@ export default function AdminDashboard() {
     try {
       const res = await fetch('/api/products')
       const data = await res.json()
-      setProducts(Array.isArray(data) ? data : [])
+      const productsList = Array.isArray(data) ? data : (data?.products || [])
+      setProducts(productsList)
     } catch (error) {
       console.error('Failed to fetch products:', error)
       setProducts([])
