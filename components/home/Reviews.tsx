@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { Star } from 'lucide-react'
+import { useState, useEffect } from 'react'
 
 interface Review {
   id: string
@@ -19,7 +20,7 @@ const reviews: Review[] = [
     name: 'Marcus Johnson',
     avatar: '👨‍💻',
     rating: 5,
-    review: 'Absolutely amazing service! Got my PS5 games delivered in perfect condition. Will definitely order again!',
+    review: 'Absolutely amazing service! Got my PS5 games delivered in perfect condition.',
     product: 'PS5 Games',
     verified: true,
   },
@@ -28,7 +29,7 @@ const reviews: Review[] = [
     name: 'Sarah Chen',
     avatar: '👩‍🎮',
     rating: 5,
-    review: 'The gaming headset I ordered exceeded my expectations. Great quality and very responsive customer support.',
+    review: 'The gaming headset exceeded my expectations. Great quality and support!',
     product: 'Gaming Headset',
     verified: true,
   },
@@ -37,7 +38,7 @@ const reviews: Review[] = [
     name: 'Alex Rodriguez',
     avatar: '👨‍🦱',
     rating: 4,
-    review: 'Great selection of Xbox games. Prices are competitive and shipping was fast. Highly recommend!',
+    review: 'Great Xbox games selection. Prices are competitive and shipping was fast!',
     product: 'Xbox Games',
     verified: true,
   },
@@ -46,7 +47,7 @@ const reviews: Review[] = [
     name: 'Emma Wilson',
     avatar: '👩‍🦰',
     rating: 5,
-    review: 'Found exactly what I was looking for! The Nintendo Switch collection is fantastic. Five stars!',
+    review: 'Found exactly what I was looking for! Nintendo Switch collection is fantastic.',
     product: 'Nintendo Switch',
     verified: true,
   },
@@ -55,7 +56,7 @@ const reviews: Review[] = [
     name: 'James Mitchell',
     avatar: '👨‍🦲',
     rating: 5,
-    review: 'Best gaming store online. Quality products, great prices, and excellent delivery service. Keep it up!',
+    review: 'Best gaming store online. Quality products and excellent delivery service!',
     product: 'Gaming Accessories',
     verified: true,
   },
@@ -64,7 +65,7 @@ const reviews: Review[] = [
     name: 'Lisa Anderson',
     avatar: '👩‍🦱',
     rating: 4,
-    review: 'Very happy with my purchase. The RGB keyboard is amazing and works perfectly with my setup.',
+    review: 'Very happy with my purchase. The RGB keyboard works perfectly!',
     product: 'RGB Keyboard',
     verified: true,
   },
@@ -73,7 +74,7 @@ const reviews: Review[] = [
     name: 'David Thompson',
     avatar: '👨‍💼',
     rating: 5,
-    review: 'Fantastic experience from start to finish. Product arrived quickly and in excellent condition!',
+    review: 'Fantastic experience from start to finish. Product arrived quickly!',
     product: 'Gaming Controller',
     verified: true,
   },
@@ -82,7 +83,7 @@ const reviews: Review[] = [
     name: 'Jessica Brown',
     avatar: '👩‍🦱',
     rating: 5,
-    review: 'Exceeded my expectations! Great quality games and the checkout process was super smooth.',
+    review: 'Exceeded my expectations! Great quality games and smooth checkout.',
     product: 'PS5 Games',
     verified: true,
   },
@@ -91,7 +92,7 @@ const reviews: Review[] = [
     name: 'Michael Lee',
     avatar: '👨‍🦱',
     rating: 4,
-    review: 'Impressive selection and competitive pricing. Will definitely be a returning customer!',
+    review: 'Impressive selection and competitive pricing. Definitely returning!',
     product: 'Gaming Accessories',
     verified: true,
   },
@@ -100,7 +101,7 @@ const reviews: Review[] = [
     name: 'Rachel Green',
     avatar: '👩‍🦰',
     rating: 5,
-    review: 'The best gaming store I\'ve found! Outstanding service, amazing products, and fast delivery!',
+    review: 'The best gaming store I\'ve found! Outstanding service and fast delivery!',
     product: 'Xbox Games',
     verified: true,
   },
@@ -109,7 +110,7 @@ const reviews: Review[] = [
     name: 'Christopher Davis',
     avatar: '👨‍💻',
     rating: 5,
-    review: 'Absolutely loved my experience. Great customer service and the gaming logitech mouse is perfect!',
+    review: 'Absolutely loved my experience. Great service and gaming mouse!',
     product: 'Logitech G502 Mouse',
     verified: true,
   },
@@ -118,30 +119,35 @@ const reviews: Review[] = [
     name: 'Nicole Martinez',
     avatar: '👩‍🦱',
     rating: 4,
-    review: 'Really impressed with the quality and variety. This is now my go-to gaming store!',
+    review: 'Really impressed with quality and variety. My go-to gaming store!',
     product: 'Gaming Setup',
     verified: true,
   },
 ]
 
 export function Reviews() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  }
+  const [displayedReviews, setDisplayedReviews] = useState<Review[]>([])
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5 },
-    },
+  useEffect(() => {
+    // Create infinite carousel by cycling through reviews
+    let currentIndex = 0
+    const intervalId = setInterval(() => {
+      const newReview = reviews[currentIndex % reviews.length]
+      setDisplayedReviews((prev) => {
+        const updated = [...prev, newReview]
+        // Keep only last 6 reviews in display
+        return updated.slice(-6)
+      })
+      currentIndex++
+    }, 2000) // Add new review every 2 seconds
+
+    return () => clearInterval(intervalId)
+  }, [])
+
+  const popVariants = {
+    initial: { scale: 0, opacity: 0 },
+    animate: { scale: 1, opacity: 1, transition: { type: 'spring', stiffness: 300, damping: 20 } },
+    exit: { scale: 0, opacity: 0, transition: { duration: 0.3 } },
   }
 
   return (
@@ -156,68 +162,69 @@ export function Reviews() {
           className="text-center mb-12"
         >
           <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="text-gradient">Customer Reviews</span>
+            <span className="text-gradient">What Gamers Are Saying</span>
           </h2>
-          <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-            Join thousands of gamers who trust GameVault for their gaming needs
+          <p className="text-text-secondary text-lg">
+            Real reviews from real customers
           </p>
         </motion.div>
 
-        {/* Reviews Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {reviews.map((review) => (
-            <motion.div key={review.id} variants={itemVariants}>
-              <div className="glass-effect rounded-2xl p-6 h-full flex flex-col space-y-4 hover:shadow-xl hover:shadow-accent-primary/20 transition-all duration-300">
-                {/* Header with Avatar and Name */}
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center space-x-3">
-                    <div className="text-4xl">{review.avatar}</div>
-                    <div>
-                      <p className="font-semibold text-text-primary">{review.name}</p>
-                      <p className="text-xs text-text-secondary">{review.product}</p>
+        {/* Carousel Reviews - Single Line */}
+        <div className="overflow-hidden">
+          <motion.div
+            className="flex gap-4 pb-4"
+            animate={{ x: 0 }}
+            transition={{ type: 'tween', ease: 'linear' }}
+          >
+            {displayedReviews.map((review, index) => (
+              <motion.div
+                key={`${review.id}-${index}`}
+                variants={popVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                className="flex-shrink-0 w-80"
+              >
+                <div className="glass-effect rounded-xl p-5 h-full flex flex-col space-y-3 border border-accent-primary/30 hover:border-accent-primary/60 transition-all duration-300 hover:shadow-lg hover:shadow-accent-primary/20">
+                  {/* Header with Avatar */}
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center space-x-2">
+                      <div className="text-3xl">{review.avatar}</div>
+                      <div>
+                        <p className="font-semibold text-sm text-text-primary">{review.name}</p>
+                        <p className="text-xs text-text-secondary">{review.product}</p>
+                      </div>
                     </div>
+                    {review.verified && (
+                      <span className="text-xs bg-green-500/30 text-green-300 px-2 py-0.5 rounded-full font-bold">
+                        ✓
+                      </span>
+                    )}
                   </div>
-                  {review.verified && (
-                    <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full font-semibold">
-                      ✓ Verified
-                    </span>
-                  )}
-                </div>
 
-                {/* Rating */}
-                <div className="flex items-center space-x-1">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`w-4 h-4 ${
-                        i < review.rating
-                          ? 'fill-yellow-400 text-yellow-400'
-                          : 'text-text-secondary'
-                      }`}
-                    />
-                  ))}
-                  <span className="text-sm text-text-secondary ml-2">({review.rating}.0)</span>
-                </div>
+                  {/* Rating */}
+                  <div className="flex items-center space-x-1">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`w-3.5 h-3.5 ${
+                          i < review.rating
+                            ? 'fill-yellow-400 text-yellow-400'
+                            : 'text-text-secondary/50'
+                        }`}
+                      />
+                    ))}
+                  </div>
 
-                {/* Review Text */}
-                <p className="text-text-secondary leading-relaxed flex-grow">
-                  "{review.review}"
-                </p>
-
-                {/* Bottom Border */}
-                <div className="pt-4 border-t border-white/10">
-                  <span className="text-xs text-accent-primary font-semibold">GameVault Verified Purchase</span>
+                  {/* Review Text */}
+                  <p className="text-text-secondary text-sm leading-relaxed">
+                    "{review.review}"
+                  </p>
                 </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
 
         {/* Stats Section */}
         <motion.div
@@ -225,19 +232,19 @@ export function Reviews() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
           viewport={{ once: true }}
-          className="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-6"
+          className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6"
         >
-          <div className="glass-effect rounded-2xl p-8 text-center">
-            <p className="text-4xl font-bold text-accent-primary mb-2">4.8★</p>
-            <p className="text-text-secondary">Average Rating</p>
+          <div className="glass-effect rounded-xl p-6 text-center border border-accent-primary/30">
+            <p className="text-3xl font-bold text-accent-primary mb-1">4.8★</p>
+            <p className="text-text-secondary text-sm">Average Rating</p>
           </div>
-          <div className="glass-effect rounded-2xl p-8 text-center">
-            <p className="text-4xl font-bold text-accent-secondary mb-2">10K+</p>
-            <p className="text-text-secondary">Happy Customers</p>
+          <div className="glass-effect rounded-xl p-6 text-center border border-accent-secondary/30">
+            <p className="text-3xl font-bold text-accent-secondary mb-1">10K+</p>
+            <p className="text-text-secondary text-sm">Happy Customers</p>
           </div>
-          <div className="glass-effect rounded-2xl p-8 text-center">
-            <p className="text-4xl font-bold text-accent-primary mb-2">98%</p>
-            <p className="text-text-secondary">Satisfaction Rate</p>
+          <div className="glass-effect rounded-xl p-6 text-center border border-accent-primary/30">
+            <p className="text-3xl font-bold text-accent-primary mb-1">98%</p>
+            <p className="text-text-secondary text-sm">Satisfaction Rate</p>
           </div>
         </motion.div>
       </div>
