@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
-import { Plus, Edit2, Trash2, ChevronDown } from 'lucide-react'
+import { Plus, Edit2, Trash2, LogOut } from 'lucide-react'
 
 interface Product {
   id: string
@@ -14,13 +14,18 @@ interface Product {
   category: string
   platform: string
   stock: number
+  rating?: number
 }
 
 export default function AdminDashboard() {
   const [products, setProducts] = useState<Product[]>([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
   const [showAddForm, setShowAddForm] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [password, setPassword] = useState('')
+  const [loginError, setLoginError] = useState('')
+  const [message, setMessage] = useState('')
   const [formData, setFormData] = useState({
     name: '',
     price: '',
@@ -32,10 +37,13 @@ export default function AdminDashboard() {
   })
 
   useEffect(() => {
-    fetchProducts()
-  }, [])
+    if (isAuthenticated) {
+      fetchProducts()
+    }
+  }, [isAuthenticated])
 
   const fetchProducts = async () => {
+    setLoading(true)
     try {
       const res = await fetch('/api/products')
       const data = await res.json()
@@ -47,32 +55,96 @@ export default function AdminDashboard() {
     }
   }
 
-  const handleDelete = async (id: string) => {
-    if (confirm('Are you sure you want to delete this product?')) {
-      setProducts(products.filter(p => p.id !== id))
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (password === 'admin123') {
+      setIsAuthenticated(true)
+      setLoginError('')
+      setPassword('')
+    } else {
+      setLoginError('Incorrect password')
     }
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleLogout = () => {
+    setIsAuthenticated(false)
+    setPassword('')
+    setShowAddForm(false)
+    setEditingId(null)
+  }
+
+  const handleDelete = async (id: string) => {
+    if (confirm('Are you sure you want to delete this product?')) {
+      try {
+        const res = await fetch('/api/admin/products', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'delete',
+            password: 'admin123',
+            product: { id },
+          }),
+        })
+        if (res.ok) {
+          setProducts(products.filter(p => p.id !== id))
+          setMessage('Product deleted successfully!')
+          setTimeout(() => setMessage(''), 2000)
+        }
+      } catch (error) {
+        console.error('Failed to delete product:', error)
+      }
+    }
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (editingId) {
-      setProducts(products.map(p =>
-        p.id === editingId
-          ? { ...p, ...formData, price: parseFloat(formData.price), original_price: parseFloat(formData.original_price), stock: parseInt(formData.stock) }
-          : p
-      ))
-      setEditingId(null)
-    } else {
-      const newProduct: Product = {
-        id: Date.now().toString(),
+    try {
+      const productData = {
         ...formData,
         price: parseFloat(formData.price),
         original_price: parseFloat(formData.original_price),
         stock: parseInt(formData.stock),
+        rating: 4.5,
       }
-      setProducts([newProduct, ...products])
+
+      if (editingId) {
+        const res = await fetch('/api/admin/products', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'edit',
+            password: 'admin123',
+            product: { ...productData, id: editingId },
+          }),
+        })
+        if (res.ok) {
+          setProducts(products.map(p =>
+            p.id === editingId ? { ...p, ...productData } : p
+          ))
+          setMessage('Product updated successfully!')
+        }
+      } else {
+        const res = await fetch('/api/admin/products', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'add',
+            password: 'admin123',
+            product: productData,
+          }),
+        })
+        if (res.ok) {
+          const newProduct = await res.json()
+          setProducts([newProduct, ...products])
+          setMessage('Product added successfully!')
+        }
+      }
+      setTimeout(() => setMessage(''), 2000)
+      resetForm()
+    } catch (error) {
+      console.error('Failed to submit product:', error)
+      setMessage('Error saving product')
     }
-    resetForm()
   }
 
   const handleEdit = (product: Product) => {
@@ -103,9 +175,67 @@ export default function AdminDashboard() {
     setEditingId(null)
   }
 
+  if (!isAuthenticated) {
+    return (
+      <div className="pt-20 pb-20 bg-background-primary min-h-screen flex items-center justify-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="glass-effect rounded-2xl p-8 max-w-md w-full mx-4"
+        >
+          <h1 className="text-3xl font-bold mb-2">
+            <span className="text-gradient">Admin Access</span>
+          </h1>
+          <p className="text-text-secondary mb-6">Enter password to access the dashboard</p>
+
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium mb-2">Password</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value)
+                  setLoginError('')
+                }}
+                className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-text-primary placeholder-text-secondary focus:outline-none focus:border-accent-primary"
+                placeholder="Enter admin password"
+                autoFocus
+              />
+              {loginError && (
+                <p className="text-red-400 text-sm mt-2">{loginError}</p>
+              )}
+            </div>
+            <button type="submit" className="w-full btn-primary">
+              Unlock Dashboard
+            </button>
+          </form>
+
+          <div className="mt-6 p-4 bg-white/5 rounded-lg">
+            <p className="text-xs text-text-secondary">
+              💡 Demo password: <code className="text-accent-primary">admin123</code>
+            </p>
+          </div>
+        </motion.div>
+      </div>
+    )
+  }
+
   return (
     <div className="pt-20 pb-20 bg-background-primary min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Success Message */}
+        {message && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="mb-4 p-4 bg-green-500/20 border border-green-500/50 rounded-lg text-green-400"
+          >
+            {message}
+          </motion.div>
+        )}
+
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -120,16 +250,25 @@ export default function AdminDashboard() {
               Manage {products.length} products
             </p>
           </div>
-          <button
-            onClick={() => {
-              resetForm()
-              setShowAddForm(!showAddForm)
-            }}
-            className="btn-primary flex items-center space-x-2"
-          >
-            <Plus className="w-5 h-5" />
-            <span>{showAddForm ? 'Cancel' : 'Add Product'}</span>
-          </button>
+          <div className="flex gap-4">
+            <button
+              onClick={() => {
+                resetForm()
+                setShowAddForm(!showAddForm)
+              }}
+              className="btn-primary flex items-center space-x-2"
+            >
+              <Plus className="w-5 h-5" />
+              <span>{showAddForm ? 'Cancel' : 'Add Product'}</span>
+            </button>
+            <button
+              onClick={handleLogout}
+              className="btn-secondary flex items-center space-x-2"
+            >
+              <LogOut className="w-5 h-5" />
+              <span>Logout</span>
+            </button>
+          </div>
         </motion.div>
 
         {/* Add/Edit Form */}
