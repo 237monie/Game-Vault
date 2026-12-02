@@ -1,0 +1,123 @@
+'use client'
+
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+
+export default function ProductsPage() {
+  const [filters, setFilters] = useState({
+    platform: 'all',
+    category: 'all',
+    priceRange: [0, 1000],
+  })
+
+  return (
+    <div className="pt-20 pb-20 bg-background-primary min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-12"
+        >
+          <h1 className="text-5xl font-bold mb-4">
+            <span className="text-gradient">Products</span>
+          </h1>
+          <p className="text-text-secondary text-lg">
+            Browse our complete collection of gaming products
+          </p>
+        </motion.div>
+
+        {/* Filters and Products Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* Sidebar Filters */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="glass-effect p-6 rounded-2xl h-fit"
+          >
+            <h2 className="text-xl font-bold mb-6">Filters</h2>
+
+            {/* Platform Filter */}
+            <div className="mb-6">
+              <h3 className="font-semibold mb-3">Platform</h3>
+              <div className="space-y-2">
+                {['All', 'PlayStation', 'Xbox', 'Nintendo'].map((platform) => (
+                  <label key={platform} className="flex items-center space-x-2 cursor-pointer hover:text-accent-primary transition-colors">
+                    <input
+                      type="radio"
+                      name="platform"
+                      value={platform}
+                      checked={filters.platform === platform.toLowerCase()}
+                      onChange={(e) => setFilters({ ...filters, platform: e.target.value })}
+                      className="w-4 h-4"
+                    />
+                    <span className="text-sm">{platform}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Category Filter */}
+            <div className="mb-6">
+              <h3 className="font-semibold mb-3">Category</h3>
+              <div className="space-y-2">
+                {['All', 'Games', 'Consoles', 'Accessories', 'Collectibles'].map((category) => (
+                  <label key={category} className="flex items-center space-x-2 cursor-pointer hover:text-accent-primary transition-colors">
+                    <input
+                      type="checkbox"
+                      name="category"
+                      value={category}
+                      className="w-4 h-4"
+                    />
+                    <span className="text-sm">{category}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Price Range */}
+            <div>
+              <h3 className="font-semibold mb-3">Price Range</h3>
+              <div className="space-y-3">
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  value={filters.priceRange[1]}
+                  onChange={(e) =>
+                    setFilters({
+                      ...filters,
+                      priceRange: [filters.priceRange[0], parseInt(e.target.value)],
+                    })
+                  }
+                  className="w-full"
+                />
+                <div className="flex justify-between text-sm text-text-secondary">
+                  <span>${filters.priceRange[0]}</span>
+                  <span>${filters.priceRange[1]}</span>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Products Grid */}
+          <div className="lg:col-span-3">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="text-center py-20 glass-effect rounded-2xl"
+            >
+              <p className="text-text-secondary text-lg">
+                Products will be loaded from the database in Phase 4
+              </p>
+              <p className="text-text-secondary text-sm mt-2">
+                Currently setting up Supabase integration
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
