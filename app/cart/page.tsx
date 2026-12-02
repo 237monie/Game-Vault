@@ -135,19 +135,23 @@ export default function CartPage() {
                 <span className="text-accent-primary">{formatPrice(getTotalPrice())}</span>
               </div>
 
-              <Link
-                href="/checkout"
-                className="btn-primary w-full text-center"
-              >
-                Proceed to Checkout
-              </Link>
+              <div className="space-y-3 pt-4">
+                <Link
+                  href="/checkout"
+                  className="btn-primary w-full text-center py-3 text-lg font-bold"
+                >
+                  🛒 Proceed to Checkout
+                </Link>
 
-              <Link
-                href="/products"
-                className="btn-secondary w-full text-center"
-              >
-                Continue Shopping
-              </Link>
+                <div className="border-t border-white/10 pt-4">
+                  <Link
+                    href="/products"
+                    className="btn-secondary w-full text-center py-2"
+                  >
+                    Continue Shopping
+                  </Link>
+                </div>
+              </div>
             </motion.div>
           </div>
         </motion.div>
