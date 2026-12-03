@@ -34,10 +34,7 @@ export async function GET(request: NextRequest) {
       filtered = filtered.filter(p => p.price <= parseFloat(maxPrice))
     }
 
-    return NextResponse.json({
-      products: filtered,
-      total: filtered.length
-    })
+    return NextResponse.json(filtered)
   } catch (error) {
     console.error('Error fetching products:', error)
     return NextResponse.json(
