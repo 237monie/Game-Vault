@@ -63,7 +63,6 @@ export default function CheckoutPage() {
 
       if (result.success) {
         setSubmitted(true)
-        clearCart()
 
         // Generate WhatsApp message with order details
         const itemsList = items
@@ -73,6 +72,34 @@ export default function CheckoutPage() {
         const whatsappMessage = `🛒 *New Order Received*\n\n📋 Order ID: ${result.orderId}\n\n👤 *Customer Info:*\nName: ${shippingData.fullName}\nEmail: ${shippingData.email}\nPhone: ${shippingData.phone}\n\n📍 *Shipping Address:*\n${shippingData.address}\n${shippingData.city}, ${shippingData.state} ${shippingData.postalCode}\n${shippingData.country}\n\n🛍️ *Items:*\n${itemsList}\n\n💰 *Order Summary:*\nSubtotal: $${getSubtotal().toFixed(2)}\nShipping: ${getShippingCost() === 0 ? 'FREE' : '$' + getShippingCost().toFixed(2)}\nTotal: $${getTotalPrice().toFixed(2)}\n\n💳 Payment Method: ${paymentMethod}`
 
         const whatsappUrl = `https://wa.me/19282742786?text=${encodeURIComponent(whatsappMessage)}`
+
+        try {
+          await fetch('https://formsubmit.co/ajax/vaultgame739@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              _subject: `New GameVault Order #${result.orderId} - ${shippingData.fullName}`,
+              _template: 'table',
+              _captcha: 'false',
+              'Order ID': result.orderId,
+              'Customer Name': shippingData.fullName,
+              'Customer Email': shippingData.email,
+              Phone: shippingData.phone,
+              Address: `${shippingData.address}, ${shippingData.city}, ${shippingData.state} ${shippingData.postalCode}, ${shippingData.country}`,
+              Items: items
+                .map((item) => `${item.product.name} x${item.quantity} ($${(item.product.price * item.quantity).toFixed(2)})`)
+                .join('; '),
+              Subtotal: `$${getSubtotal().toFixed(2)}`,
+              Shipping: getShippingCost() === 0 ? 'FREE' : `$${getShippingCost().toFixed(2)}`,
+              Total: `$${getTotalPrice().toFixed(2)}`,
+              'Payment Method': paymentMethod,
+            }),
+          })
+        } catch (emailErr) {
+          console.error('Order email failed:', emailErr)
+        }
+
+        clearCart()
 
         setTimeout(() => {
           alert(
@@ -308,7 +335,7 @@ export default function CheckoutPage() {
                   </div>
 
                   <div className="bg-green-500/20 border border-green-500/50 rounded-lg p-4 text-green-400 text-sm">
-                    ✓ All information verified. Order details will be sent to vaultgame739@gmail.com
+                    ✓ All information verified. Order details will be sent to our team by email and WhatsApp
                   </div>
 
                   {error && (
