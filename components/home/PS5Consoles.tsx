@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ShoppingCart } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useCartStore } from '@/store/cartStore'
+import type { Product as CartProduct } from '@/types'
 
 interface Product {
   id: string
@@ -101,22 +102,7 @@ export function PS5Consoles() {
                 <div className="flex gap-2 pt-2">
                   <button
                     onClick={() => {
-                      addItem({
-                        id: product.id,
-                        name: product.name,
-                        price: product.price,
-                        image_url: product.image_url,
-                        description: product.description || '',
-                        original_price: product.original_price || product.price,
-                        discount_percentage: product.discount_percentage || 0,
-                        category: product.category || 'Consoles',
-                        platform: product.platform || 'PS5',
-                        product_type: product.product_type || 'Console',
-                        condition: product.condition || 'new',
-                        stock: product.stock || 999,
-                        rating: product.rating || 4.5,
-                        sku: product.sku || '',
-                      })
+                      addItem(product as unknown as CartProduct, 1)
                       setAddedId(product.id)
                       setTimeout(() => setAddedId(null), 2000)
                     }}

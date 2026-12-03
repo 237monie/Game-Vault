@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Star, ShoppingCart, Heart, Share2 } from 'lucide-react'
 import { useCartStore } from '@/store/cartStore'
+import type { Product as CartProduct } from '@/types'
 
 interface Product {
   id: string
@@ -58,7 +59,7 @@ export default function ProductDetailsPage({ params }: ProductDetailsPageProps) 
 
   const handleAddToCart = () => {
     if (product) {
-      addItem(product, quantity)
+      addItem(product as unknown as CartProduct, quantity)
       setAdded(true)
       setTimeout(() => setAdded(false), 2000)
     }
