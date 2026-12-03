@@ -13,6 +13,16 @@ export default function CheckoutPage() {
   const [error, setError] = useState('')
   const [paymentMethod, setPaymentMethod] = useState('credit')
   const [submitted, setSubmitted] = useState(false)
+  const [shippingData, setShippingData] = useState({
+    fullName: '',
+    email: '',
+    phone: '',
+    address: '',
+    city: '',
+    state: '',
+    country: '',
+    postalCode: '',
+  })
 
   const items = useCartStore((state) => state.items)
   const getSubtotal = useCartStore((state) => state.getSubtotal)
@@ -43,6 +53,12 @@ export default function CheckoutPage() {
     setError('')
 
     try {
+      // Add shipping data from state to form data
+      Object.entries(shippingData).forEach(([key, value]) => {
+        formData.set(key, value)
+      })
+      formData.set('paymentMethod', paymentMethod)
+
       const result = await submitCheckoutForm(formData)
 
       if (result.success) {
@@ -113,21 +129,24 @@ export default function CheckoutPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input
                       type="text"
-                      name="fullName"
+                      value={shippingData.fullName}
+                      onChange={(e) => setShippingData({ ...shippingData, fullName: e.target.value })}
                       placeholder="Full Name"
                       required
                       className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                     />
                     <input
                       type="email"
-                      name="email"
+                      value={shippingData.email}
+                      onChange={(e) => setShippingData({ ...shippingData, email: e.target.value })}
                       placeholder="Email"
                       required
                       className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                     />
                     <input
                       type="tel"
-                      name="phone"
+                      value={shippingData.phone}
+                      onChange={(e) => setShippingData({ ...shippingData, phone: e.target.value })}
                       placeholder="Phone Number"
                       required
                       className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary sm:col-span-2"
@@ -137,28 +156,32 @@ export default function CheckoutPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input
                       type="text"
-                      name="country"
+                      value={shippingData.country}
+                      onChange={(e) => setShippingData({ ...shippingData, country: e.target.value })}
                       placeholder="Country"
                       required
                       className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                     />
                     <input
                       type="text"
-                      name="state"
+                      value={shippingData.state}
+                      onChange={(e) => setShippingData({ ...shippingData, state: e.target.value })}
                       placeholder="State/Province"
                       required
                       className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                     />
                     <input
                       type="text"
-                      name="city"
+                      value={shippingData.city}
+                      onChange={(e) => setShippingData({ ...shippingData, city: e.target.value })}
                       placeholder="City"
                       required
                       className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
                     />
                     <input
                       type="text"
-                      name="postalCode"
+                      value={shippingData.postalCode}
+                      onChange={(e) => setShippingData({ ...shippingData, postalCode: e.target.value })}
                       placeholder="ZIP/Postal Code"
                       required
                       className="glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
@@ -167,7 +190,8 @@ export default function CheckoutPage() {
 
                   <input
                     type="text"
-                    name="address"
+                    value={shippingData.address}
+                    onChange={(e) => setShippingData({ ...shippingData, address: e.target.value })}
                     placeholder="Street Address"
                     required
                     className="w-full glass-effect px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent-primary/50 outline-none transition-colors text-text-primary placeholder-text-secondary"
