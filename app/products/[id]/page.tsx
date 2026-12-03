@@ -58,9 +58,7 @@ export default function ProductDetailsPage({ params }: ProductDetailsPageProps) 
 
   const handleAddToCart = () => {
     if (product) {
-      for (let i = 0; i < quantity; i++) {
-        addItem(product)
-      }
+      addItem(product, quantity)
       setAdded(true)
       setTimeout(() => setAdded(false), 2000)
     }
