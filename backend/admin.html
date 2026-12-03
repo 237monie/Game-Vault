@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Store Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-box h1 {
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 28px;
+        }
+
+        .login-box p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            margin-right: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-danger {
+            background: #ff4757;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ff3838;
+        }
+
+        .btn-success {
+            background: #2ed573;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #26de81;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .logout-btn {
+            background: #ff4757;
+            color: white;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            color: #667eea;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* Tabs */
+        .tabs {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Form Sections */
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row-full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        /* Products Table */
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .products-table thead {
+            background: #f8f9fa;
+        }
+
+        .products-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .products-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #666;
+        }
+
+        .products-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .price {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .stock {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stock.in-stock {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .stock.out-of-stock {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .tab-buttons {
+                flex-direction: column;
+            }
+
+            .products-table {
+                font-size: 12px;
+            }
+
+            .products-table th,
+            .products-table td {
+                padding: 10px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-box">
+            <h1>Game Store Admin</h1>
+            <p>Enter your admin password to continue</p>
+            <div class="form-group">
+                <label for="password">Admin Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            <button class="btn btn-primary" onclick="loginAdmin()">Login</button>
+            <div id="loginError" class="alert alert-error" style="margin-top: 15px;"></div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <div>
+                    <h1>Game Store Admin Dashboard</h1>
+                </div>
+                <div class="user-info">
+                    <p>Logged in as: <strong>Admin</strong></p>
+                    <button class="btn btn-small logout-btn" onclick="logoutAdmin()">Logout</button>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div id="alertBox"></div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Products</h3>
+                    <div class="value" id="totalProducts">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>In Stock</h3>
+                    <div class="value" id="inStockCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Out of Stock</h3>
+                    <div class="value" id="outOfStockCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Orders</h3>
+                    <div class="value">0</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('products')">All Products</button>
+                    <button class="tab-btn" onclick="switchTab('add')">Add Product</button>
+                    <button class="tab-btn" onclick="switchTab('edit')">Edit Product</button>
+                </div>
+
+                <!-- Products Tab -->
+                <div id="products" class="tab-content active">
+                    <h2>All Products</h2>
+                    <div id="productsLoading" class="loading">
+                        <div class="spinner"></div> Loading products...
+                    </div>
+                    <table class="products-table" id="productsTable" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Platform</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Add Product Tab -->
+                <div id="add" class="tab-content">
+                    <div class="form-section">
+                        <h2>Add New Product</h2>
+                        <form onsubmit="addProduct(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="addId">Product ID *</label>
+                                    <input type="text" id="addId" placeholder="e.g., ps5-game-new" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="addName">Product Name *</label>
+                                    <input type="text" id="addName" placeholder="e.g., PlayStation 5 Game" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="addPlatform">Platform</label>
+                                    <input type="text" id="addPlatform" placeholder="e.g., PlayStation, Xbox, Nintendo, PC">
+                                </div>
+                                <div class="form-group">
+                                    <label for="addCategory">Category *</label>
+                                    <input type="text" id="addCategory" placeholder="e.g., Games, Consoles, Accessories" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="addBrand">Brand</label>
+                                    <input type="text" id="addBrand" placeholder="e.g., Sony, Microsoft">
+                                </div>
+                                <div class="form-group">
+                                    <label for="addPrice">Price (USD) *</label>
+                                    <input type="number" id="addPrice" placeholder="e.g., 59.99" step="0.01" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="addOldPrice">Sale Price (optional)</label>
+                                    <input type="number" id="addOldPrice" placeholder="Leave empty if not on sale" step="0.01">
+                                </div>
+                                <div class="form-group">
+                                    <label for="addRating">Rating (1-5)</label>
+                                    <input type="number" id="addRating" placeholder="e.g., 5" min="1" max="5" value="4">
+                                </div>
+                            </div>
+
+                            <div class="form-row form-row-full">
+                                <div class="form-group">
+                                    <label for="addImageFile">Product Image *</label>
+                                    <input type="file" id="addImageFile" accept="image/*" required onchange="previewImage('addImagePreview')">
+                                    <small>Recommended: 600x600px JPG/PNG (max 5MB)</small>
+                                    <div id="addImagePreview" style="margin-top: 10px; max-width: 150px; border-radius: 5px; overflow: hidden; display: none;">
+                                        <img id="addImageImg" style="width: 100%; height: auto;" alt="Preview">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="addBadge">Badge (optional)</label>
+                                    <input type="text" id="addBadge" placeholder="e.g., New, Sale, Collectible">
+                                </div>
+                            </div>
+
+                            <div class="form-row form-row-full">
+                                <div class="form-group">
+                                    <label for="addDescription">Description</label>
+                                    <textarea id="addDescription" placeholder="Product description..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="addInStock">
+                                        <input type="checkbox" id="addInStock" checked>
+                                        In Stock
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-buttons">
+                                <button type="reset" class="btn btn-secondary">Clear</button>
+                                <button type="submit" class="btn btn-success">Add Product</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Edit Product Tab -->
+                <div id="edit" class="tab-content">
+                    <div class="form-section">
+                        <h2>Edit Product</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editSearchId">Select Product by ID</label>
+                                <input type="text" id="editSearchId" placeholder="e.g., ps5-disc" onchange="loadProductForEdit()">
+                            </div>
+                        </div>
+
+                        <div id="editForm" style="display: none;">
+                            <form onsubmit="updateProduct(event)">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="editId">Product ID</label>
+                                        <input type="text" id="editId" disabled>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editName">Product Name</label>
+                                        <input type="text" id="editName" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="editPlatform">Platform</label>
+                                        <input type="text" id="editPlatform">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editCategory">Category</label>
+                                        <input type="text" id="editCategory" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="editBrand">Brand</label>
+                                        <input type="text" id="editBrand">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editPrice">Price (USD)</label>
+                                        <input type="number" id="editPrice" step="0.01" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="editOldPrice">Sale Price</label>
+                                        <input type="number" id="editOldPrice" step="0.01">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editRating">Rating</label>
+                                        <input type="number" id="editRating" min="1" max="5">
+                                    </div>
+                                </div>
+
+                                <div class="form-row form-row-full">
+                                    <div class="form-group">
+                                        <label for="editImageFile">Product Image</label>
+                                        <input type="file" id="editImageFile" accept="image/*" onchange="previewImage('editImagePreview')">
+                                        <small>Upload new image to replace current one</small>
+                                        <div id="editImagePreview" style="margin-top: 10px; max-width: 150px; border-radius: 5px; overflow: hidden;">
+                                            <img id="editImageImg" style="width: 100%; height: auto;" alt="Preview">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="editBadge">Badge</label>
+                                        <input type="text" id="editBadge">
+                                    </div>
+                                </div>
+
+                                <div class="form-row form-row-full">
+                                    <div class="form-group">
+                                        <label for="editDescription">Description</label>
+                                        <textarea id="editDescription"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="editInStock">
+                                            <input type="checkbox" id="editInStock">
+                                            In Stock
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-buttons">
+                                    <button type="button" class="btn btn-danger btn-small" onclick="deleteProduct()">Delete Product</button>
+                                    <button type="button" class="btn btn-secondary" onclick="cancelEdit()">Cancel</button>
+                                    <button type="submit" class="btn btn-success">Update Product</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let allProducts = [];
+        let adminToken = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedToken = localStorage.getItem('adminToken');
+            if (savedToken) {
+                adminToken = savedToken;
+                showDashboard();
+                loadProducts();
+            }
+        });
+
+        // Login
+        async function loginAdmin() {
+            const password = document.getElementById('password').value;
+            if (!password) {
+                showAlert('Please enter a password', 'error', 'loginError');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/admin/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    adminToken = data.token;
+                    localStorage.setItem('adminToken', adminToken);
+                    document.getElementById('password').value = '';
+                    showDashboard();
+                    loadProducts();
+                } else {
+                    showAlert('Invalid password', 'error', 'loginError');
+                }
+            } catch (error) {
+                showAlert('Error: ' + error.message, 'error', 'loginError');
+            }
+        }
+
+        // Logout
+        function logoutAdmin() {
+            adminToken = null;
+            localStorage.removeItem('adminToken');
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('password').value = '';
+        }
+
+        // Show Dashboard
+        function showDashboard() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+        }
+
+        // Load Products
+        async function loadProducts() {
+            try {
+                const response = await fetch(`${API_URL}/products`);
+                const data = await response.json();
+                allProducts = data.data || [];
+                updateStats();
+                displayProducts();
+            } catch (error) {
+                showAlert('Error loading products: ' + error.message, 'error');
+            }
+        }
+
+        // Update Stats
+        function updateStats() {
+            document.getElementById('totalProducts').textContent = allProducts.length;
+            const inStock = allProducts.filter(p => p.inStock).length;
+            const outOfStock = allProducts.length - inStock;
+            document.getElementById('inStockCount').textContent = inStock;
+            document.getElementById('outOfStockCount').textContent = outOfStock;
+        }
+
+        // Display Products
+        function displayProducts() {
+            const tbody = document.getElementById('productsTableBody');
+            tbody.innerHTML = '';
+            document.getElementById('productsLoading').style.display = 'none';
+            document.getElementById('productsTable').style.display = 'table';
+
+            allProducts.forEach(product => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${product.id}</td>
+                    <td class="product-name">${product.name}</td>
+                    <td>${product.platform || '-'}</td>
+                    <td class="price">$${product.price.toFixed(2)}</td>
+                    <td>
+                        <span class="stock ${product.inStock ? 'in-stock' : 'out-of-stock'}">
+                            ${product.inStock ? 'In Stock' : 'Out of Stock'}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary btn-small" onclick="goToEdit('${product.id}')">Edit</button>
+                            <button class="btn btn-danger btn-small" onclick="confirmDelete('${product.id}')">Delete</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Add Product
+        async function addProduct(event) {
+            event.preventDefault();
+
+            const product = {
+                id: document.getElementById('addId').value,
+                name: document.getElementById('addName').value,
+                platform: document.getElementById('addPlatform').value || null,
+                category: document.getElementById('addCategory').value,
+                brand: document.getElementById('addBrand').value || 'Generic',
+                price: parseFloat(document.getElementById('addPrice').value),
+                oldPrice: parseFloat(document.getElementById('addOldPrice').value) || null,
+                image: document.getElementById('addImage').value || 'default.jpg',
+                badge: document.getElementById('addBadge').value || null,
+                rating: parseInt(document.getElementById('addRating').value) || 4,
+                description: document.getElementById('addDescription').value || '',
+                inStock: document.getElementById('addInStock').checked
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/admin/products`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(product)
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showAlert('Product added successfully! (Note: Currently not saved to database)', 'success');
+                    event.target.reset();
+                    // In production, reload from database
+                    // loadProducts();
+                } else {
+                    showAlert('Error: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error adding product: ' + error.message, 'error');
+            }
+        }
+
+        // Go to Edit
+        function goToEdit(productId) {
+            document.getElementById('editSearchId').value = productId;
+            switchTab('edit');
+            loadProductForEdit();
+        }
+
+        // Load Product for Edit
+        function loadProductForEdit() {
+            const id = document.getElementById('editSearchId').value;
+            const product = allProducts.find(p => p.id === id);
+
+            if (product) {
+                document.getElementById('editForm').style.display = 'block';
+                document.getElementById('editId').value = product.id;
+                document.getElementById('editName').value = product.name;
+                document.getElementById('editPlatform').value = product.platform || '';
+                document.getElementById('editCategory').value = product.category;
+                document.getElementById('editBrand').value = product.brand;
+                document.getElementById('editPrice').value = product.price;
+                document.getElementById('editOldPrice').value = product.oldPrice || '';
+                document.getElementById('editImage').value = product.image;
+                document.getElementById('editBadge').value = product.badge || '';
+                document.getElementById('editRating').value = product.rating;
+                document.getElementById('editDescription').value = product.description;
+                document.getElementById('editInStock').checked = product.inStock;
+            } else {
+                document.getElementById('editForm').style.display = 'none';
+                if (id) showAlert('Product not found', 'error');
+            }
+        }
+
+        // Update Product
+        async function updateProduct(event) {
+            event.preventDefault();
+
+            const productId = document.getElementById('editId').value;
+            const product = {
+                name: document.getElementById('editName').value,
+                platform: document.getElementById('editPlatform').value || null,
+                category: document.getElementById('editCategory').value,
+                brand: document.getElementById('editBrand').value || 'Generic',
+                price: parseFloat(document.getElementById('editPrice').value),
+                oldPrice: parseFloat(document.getElementById('editOldPrice').value) || null,
+                image: document.getElementById('editImage').value || 'default.jpg',
+                badge: document.getElementById('editBadge').value || null,
+                rating: parseInt(document.getElementById('editRating').value) || 4,
+                description: document.getElementById('editDescription').value || '',
+                inStock: document.getElementById('editInStock').checked
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/admin/products/${productId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(product)
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showAlert('Product updated successfully! (Note: Currently not saved to database)', 'success');
+                    // In production: loadProducts();
+                } else {
+                    showAlert('Error: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error updating product: ' + error.message, 'error');
+            }
+        }
+
+        // Delete Product
+        async function deleteProduct() {
+            const productId = document.getElementById('editId').value;
+            if (!confirm('Are you sure you want to delete this product?')) return;
+
+            try {
+                const response = await fetch(`${API_URL}/admin/products/${productId}`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showAlert('Product deleted successfully! (Note: Currently not saved to database)', 'success');
+                    cancelEdit();
+                    // In production: loadProducts();
+                } else {
+                    showAlert('Error: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error deleting product: ' + error.message, 'error');
+            }
+        }
+
+        // Confirm Delete
+        function confirmDelete(productId) {
+            if (confirm('Delete this product?')) {
+                document.getElementById('editSearchId').value = productId;
+                loadProductForEdit();
+                setTimeout(() => deleteProduct(), 100);
+            }
+        }
+
+        // Cancel Edit
+        function cancelEdit() {
+            document.getElementById('editForm').style.display = 'none';
+            document.getElementById('editSearchId').value = '';
+        }
+
+        // Switch Tab
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Show Alert
+        function showAlert(message, type, elementId = 'alertBox') {
+            const alertBox = document.getElementById(elementId);
+            alertBox.innerHTML = `<div class="alert alert-${type} show">${message}</div>`;
+            if (elementId === 'alertBox') {
+                setTimeout(() => {
+                    alertBox.innerHTML = '';
+                }, 5000);
+            }
+        }
+
+        // Preview Image
+        function previewImage(previewElementId) {
+            const fileInput = event.target;
+            const file = fileInput.files[0];
+            const previewContainer = document.getElementById(previewElementId);
+            const previewImg = previewContainer.querySelector('img');
+
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImg.src = e.target.result;
+                    previewContainer.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                showAlert('Please select a valid image file', 'error');
+                previewContainer.style.display = 'none';
+            }
+        }
+
+        // Upload Image to Backend
+        async function uploadImage(fileInputId) {
+            const fileInput = document.getElementById(fileInputId);
+            const file = fileInput.files[0];
+
+            if (!file) {
+                showAlert('Please select an image file', 'error');
+                return null;
+            }
+
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showAlert('Image file is too large (max 5MB)', 'error');
+                return null;
+            }
+
+            const formData = new FormData();
+            formData.append('image', file);
+
+            try {
+                const response = await fetch(`${API_URL}/admin/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showAlert('Image uploaded successfully!', 'success');
+                    return data.imagePath || data.filename;
+                } else {
+                    showAlert('Error uploading image: ' + data.error, 'error');
+                    return null;
+                }
+            } catch (error) {
+                showAlert('Error uploading image: ' + error.message, 'error');
+                return null;
+            }
+        }
+
+        // Add Product (Modified to handle image upload)
+        async function addProduct(event) {
+            event.preventDefault();
+
+            // Upload image first
+            const imagePath = await uploadImage('addImageFile');
+            if (!imagePath) {
+                showAlert('Please upload a valid product image', 'error');
+                return;
+            }
+
+            const product = {
+                id: document.getElementById('addId').value,
+                name: document.getElementById('addName').value,
+                platform: document.getElementById('addPlatform').value || null,
+                category: document.getElementById('addCategory').value,
+                brand: document.getElementById('addBrand').value || 'Generic',
+                price: parseFloat(document.getElementById('addPrice').value),
+                oldPrice: parseFloat(document.getElementById('addOldPrice').value) || null,
+                image: imagePath,
+                badge: document.getElementById('addBadge').value || null,
+                rating: parseInt(document.getElementById('addRating').value) || 4,
+                description: document.getElementById('addDescription').value || '',
+                inStock: document.getElementById('addInStock').checked
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/admin/products`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(product)
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showAlert('Product added successfully! (Image: ' + imagePath + ')', 'success');
+                    event.target.reset();
+                    document.getElementById('addImagePreview').style.display = 'none';
+                } else {
+                    showAlert('Error: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error adding product: ' + error.message, 'error');
+            }
+        }
+
+        // Update Product (Modified to handle image upload)
+        async function updateProduct(event) {
+            event.preventDefault();
+
+            const fileInput = document.getElementById('editImageFile');
+            let imagePath = document.getElementById('editImageImg').src;
+
+            // If new image selected, upload it
+            if (fileInput.files.length > 0) {
+                const uploadedPath = await uploadImage('editImageFile');
+                if (uploadedPath) {
+                    imagePath = uploadedPath;
+                }
+            }
+
+            const productId = document.getElementById('editId').value;
+            const product = {
+                name: document.getElementById('editName').value,
+                platform: document.getElementById('editPlatform').value || null,
+                category: document.getElementById('editCategory').value,
+                brand: document.getElementById('editBrand').value || 'Generic',
+                price: parseFloat(document.getElementById('editPrice').value),
+                oldPrice: parseFloat(document.getElementById('editOldPrice').value) || null,
+                image: imagePath,
+                badge: document.getElementById('editBadge').value || null,
+                rating: parseInt(document.getElementById('editRating').value) || 4,
+                description: document.getElementById('editDescription').value || '',
+                inStock: document.getElementById('editInStock').checked
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/admin/products/${productId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(product)
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showAlert('Product updated successfully!', 'success');
+                } else {
+                    showAlert('Error: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error updating product: ' + error.message, 'error');
+            }
+        }
+
+        // Load Product for Edit (Modified to show image)
+        function loadProductForEdit() {
+            const id = document.getElementById('editSearchId').value;
+            const product = allProducts.find(p => p.id === id);
+
+            if (product) {
+                document.getElementById('editForm').style.display = 'block';
+                document.getElementById('editId').value = product.id;
+                document.getElementById('editName').value = product.name;
+                document.getElementById('editPlatform').value = product.platform || '';
+                document.getElementById('editCategory').value = product.category;
+                document.getElementById('editBrand').value = product.brand;
+                document.getElementById('editPrice').value = product.price;
+                document.getElementById('editOldPrice').value = product.oldPrice || '';
+                document.getElementById('editBadge').value = product.badge || '';
+                document.getElementById('editRating').value = product.rating;
+                document.getElementById('editDescription').value = product.description;
+                document.getElementById('editInStock').checked = product.inStock;
+
+                // Show current image
+                const previewContainer = document.getElementById('editImagePreview');
+                const previewImg = document.getElementById('editImageImg');
+                previewImg.src = `../images/products/${product.image}`;
+                previewContainer.style.display = 'block';
+            } else {
+                document.getElementById('editForm').style.display = 'none';
+                if (id) showAlert('Product not found', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

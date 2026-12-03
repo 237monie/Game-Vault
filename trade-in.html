@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trade-In Program - Game Store">
+  <title>Trade-In - Game Store</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header></header>
+
+  <main>
+    <section class="section container">
+      <h1 style="margin-bottom: 30px;">Trade-In Your Gaming Gear</h1>
+      <p style="font-size: 16px; color: #666; margin-bottom: 30px; max-width: 600px;">
+        Have old gaming consoles, games, or accessories? Trade them in for instant credit!
+        We accept all platforms and conditions.
+      </p>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: start;">
+        <!-- Trade-In Form -->
+        <div>
+          <div style="background: #f8f9fa; padding: 30px; border-radius: 8px;">
+            <h2 style="margin-bottom: 20px;">Trade-In Form</h2>
+
+            <form onsubmit="handleTradeInForm(event)">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" name="name" required>
+              </div>
+
+              <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" name="email" required>
+              </div>
+
+              <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" name="phone" required>
+              </div>
+
+              <div class="form-group">
+                <label>What are you trading in? *</label>
+                <select name="item-type" required>
+                  <option value="">Select Item Type</option>
+                  <option value="PlayStation Console">PlayStation Console</option>
+                  <option value="Xbox Console">Xbox Console</option>
+                  <option value="Nintendo Console">Nintendo Console</option>
+                  <option value="PlayStation Games">PlayStation Games</option>
+                  <option value="Xbox Games">Xbox Games</option>
+                  <option value="Nintendo Games">Nintendo Games</option>
+                  <option value="Controllers">Controllers</option>
+                  <option value="Headsets">Headsets</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Condition *</label>
+                <select name="condition" required>
+                  <option value="">Select Condition</option>
+                  <option value="Like New">Like New (Used <1 month)</option>
+                  <option value="Good">Good (Used <6 months)</option>
+                  <option value="Fair">Fair (Used, minor wear)</option>
+                  <option value="Poor">Poor (Heavy use, working)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Serial Number / Model Number</label>
+                <input type="text" name="serial" placeholder="Optional but helpful for valuation">
+              </div>
+
+              <div class="form-group">
+                <label>Description *</label>
+                <textarea name="description" placeholder="Describe the item and any damage..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>How would you prefer to receive credit? *</label>
+                <select name="compensation" required>
+                  <option value="">Select Preference</option>
+                  <option value="Store Credit">Store Credit (Recommended - Extra 10%)</option>
+                  <option value="Cash">Cash Payout</option>
+                  <option value="PayPal">PayPal</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn-place-order" style="width: 100%; margin-top: 20px;">
+                Send Trade-In Request via WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div>
+          <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+            <h3 style="margin-bottom: 15px;">How It Works</h3>
+            <ol style="line-height: 2; color: #666;">
+              <li>Fill out the form with your item details</li>
+              <li>We'll contact you with an offer within 24 hours</li>
+              <li>Ship your item to us (free label included)</li>
+              <li>We inspect and issue your credit</li>
+              <li>Use credit to buy new games & gear!</li>
+            </ol>
+          </div>
+
+          <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+            <h3 style="margin-bottom: 15px;">Sample Trade-In Values</h3>
+            <ul style="list-style: none; color: #666; line-height: 2;">
+              <li>âœ“ PS5 (Good Condition): $400-500</li>
+              <li>âœ“ Xbox Series X (Good): $400-480</li>
+              <li>âœ“ Nintendo Switch (Good): $200-250</li>
+              <li>âœ“ PS5 Games (Good): $20-40</li>
+              <li>âœ“ Controllers (Good): $25-50</li>
+            </ul>
+            <p style="font-size: 12px; color: #999; margin-top: 15px;">
+              *Values vary based on condition. Contact us for exact quotes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer></footer>
+
+  <a href="https://wa.me/19282742786" class="whatsapp-float" target="_blank">WA</a>
+  <button class="back-to-top">TOP</button>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+

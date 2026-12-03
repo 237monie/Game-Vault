@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shopping Cart - Game Store">
+  <title>Shopping Cart - Game Store</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header></header>
+
+  <main>
+    <section class="section container">
+      <h1 style="margin-bottom: 30px;">Shopping Cart</h1>
+
+      <div class="cart-container">
+        <div class="cart-items" id="cart-items-container">
+          <!-- Cart items rendered by JavaScript -->
+        </div>
+        <div id="cart-summary-container">
+          <!-- Cart summary rendered by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Continue Shopping -->
+      <section style="margin-top: 40px; text-align: center;">
+        <h2 style="margin-bottom: 20px;">Continue Shopping</h2>
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+          <a href="playstation.html" class="btn-primary">PlayStation</a>
+          <a href="xbox.html" class="btn-primary">Xbox</a>
+          <a href="nintendo.html" class="btn-primary">Nintendo</a>
+          <a href="accessories.html" class="btn-primary">Accessories</a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer></footer>
+
+  <a href="https://wa.me/19282742786" class="whatsapp-float" target="_blank">WA</a>
+  <button class="back-to-top">TOP</button>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCartPage();
+      initCountdownTimer();
+    });
+  </script>
+</body>
+</html>
+
