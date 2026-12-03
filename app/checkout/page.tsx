@@ -48,6 +48,14 @@ export default function CheckoutPage() {
     )
   }
 
+  const paymentLabels: Record<string, string> = {
+    credit: 'Credit Card',
+    apple: 'Apple Pay',
+    cashapp: 'CashApp',
+    chime: 'Chime',
+    zelle: 'Zelle',
+  }
+
   const handleFormSubmit = async (formData: FormData) => {
     setLoading(true)
     setError('')
@@ -82,17 +90,21 @@ export default function CheckoutPage() {
               _template: 'table',
               _captcha: 'false',
               'Order ID': result.orderId,
-              'Customer Name': shippingData.fullName,
-              'Customer Email': shippingData.email,
-              Phone: shippingData.phone,
-              Address: `${shippingData.address}, ${shippingData.city}, ${shippingData.state} ${shippingData.postalCode}, ${shippingData.country}`,
+              'Full Name': shippingData.fullName,
+              Email: shippingData.email,
+              'Phone Number': shippingData.phone,
+              'Street Address': shippingData.address,
+              City: shippingData.city,
+              'State/Province': shippingData.state,
+              'ZIP/Postal Code': shippingData.postalCode,
+              Country: shippingData.country,
+              'Payment Method': paymentLabels[paymentMethod] || paymentMethod,
               Items: items
                 .map((item) => `${item.product.name} x${item.quantity} ($${(item.product.price * item.quantity).toFixed(2)})`)
                 .join('; '),
               Subtotal: `$${getSubtotal().toFixed(2)}`,
               Shipping: getShippingCost() === 0 ? 'FREE' : `$${getShippingCost().toFixed(2)}`,
               Total: `$${getTotalPrice().toFixed(2)}`,
-              'Payment Method': paymentMethod,
             }),
           })
         } catch (emailErr) {
