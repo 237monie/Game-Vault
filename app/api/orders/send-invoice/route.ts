@@ -1,22 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-// Email configuration - Install nodemailer: npm install nodemailer
+// Email configuration - optional nodemailer
 // For production, configure SMTP credentials in environment variables
 let transporter: any = null
 
-try {
-  const nodemailer = require('nodemailer')
-  transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: parseInt(process.env.SMTP_PORT || '587'),
-    secure: process.env.SMTP_SECURE === 'true',
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
-  })
-} catch (err) {
-  console.log('Nodemailer not available - email will be logged to console')
+// Try to initialize nodemailer if available and credentials are set
+if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
+  try {
+    // Dynamic import to avoid build errors if nodemailer not installed
+    const nodemailer = require('nodemailer')
+    transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port: parseInt(process.env.SMTP_PORT || '587'),
+      secure: process.env.SMTP_SECURE === 'true',
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+    })
+  } catch (err) {
+    console.log('Nodemailer not configured - email will be logged to console only')
+  }
 }
 
 interface OrderData {
