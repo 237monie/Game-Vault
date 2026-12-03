@@ -34,7 +34,7 @@ export function PS5Consoles() {
       try {
         const res = await fetch('/api/products?category=Consoles&platform=PS5')
         const data = await res.json()
-        setProducts(data || [])
+        setProducts(Array.isArray(data) ? data : data.products || [])
       } catch (error) {
         console.error('Failed to fetch PS5 consoles:', error)
       } finally {

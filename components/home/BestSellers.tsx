@@ -34,7 +34,8 @@ export function BestSellers() {
       try {
         const res = await fetch('/api/products?maxPrice=500')
         const data = await res.json()
-        setProducts((Array.isArray(data) ? data : []).slice(0, 4))
+        const products = Array.isArray(data) ? data : data.products || []
+        setProducts(products.slice(0, 4))
       } catch (error) {
         console.error('Failed to fetch products:', error)
       } finally {
