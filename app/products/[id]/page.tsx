@@ -1,9 +1,27 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Star, ShoppingCart, Heart, Share2 } from 'lucide-react'
+import { useCartStore } from '@/store/cartStore'
+
+interface Product {
+  id: string
+  name: string
+  description: string
+  price: number
+  original_price: number
+  discount_percentage: number
+  image_url: string
+  category: string
+  platform: string
+  product_type: string
+  condition: string
+  stock: number
+  rating: number
+  sku: string
+}
 
 interface ProductDetailsPageProps {
   params: {
@@ -12,9 +30,62 @@ interface ProductDetailsPageProps {
 }
 
 export default function ProductDetailsPage({ params }: ProductDetailsPageProps) {
+  const [product, setProduct] = useState<Product | null>(null)
+  const [loading, setLoading] = useState(true)
   const [quantity, setQuantity] = useState(1)
   const [isWishlisted, setIsWishlisted] = useState(false)
+  const [added, setAdded] = useState(false)
+  const { addItem } = useCartStore()
   const productId = params.id
+
+  useEffect(() => {
+    const fetchProduct = async () => {
+      try {
+        const res = await fetch('/api/products')
+        const data = await res.json()
+        const products = Array.isArray(data) ? data : data.products || []
+        const found = products.find((p: Product) => p.id === productId)
+        setProduct(found || null)
+      } catch (error) {
+        console.error('Failed to fetch product:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchProduct()
+  }, [productId])
+
+  const handleAddToCart = () => {
+    if (product) {
+      for (let i = 0; i < quantity; i++) {
+        addItem(product)
+      }
+      setAdded(true)
+      setTimeout(() => setAdded(false), 2000)
+    }
+  }
+
+  if (loading) {
+    return (
+      <div className="pt-20 pb-20 bg-background-primary min-h-screen flex items-center justify-center">
+        <div className="text-text-secondary">Loading product...</div>
+      </div>
+    )
+  }
+
+  if (!product) {
+    return (
+      <div className="pt-20 pb-20 bg-background-primary min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold mb-4">Product Not Found</h1>
+          <Link href="/products" className="btn-primary">
+            Back to Products
+          </Link>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="pt-20 pb-20 bg-background-primary min-h-screen">
@@ -35,9 +106,13 @@ export default function ProductDetailsPage({ params }: ProductDetailsPageProps) 
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="glass-effect rounded-2xl p-8 flex items-center justify-center min-h-96"
+            className="glass-effect rounded-2xl p-8 flex items-center justify-center min-h-96 overflow-hidden"
           >
-            <div className="text-9xl">📦</div>
+            <img
+              src={product.image_url}
+              alt={product.name}
+              className="w-full h-full object-cover rounded-lg"
+            />
           </motion.div>
 
           {/* Product Details */}
@@ -49,14 +124,10 @@ export default function ProductDetailsPage({ params }: ProductDetailsPageProps) 
           >
             <div>
               <span className="inline-block text-xs font-semibold text-accent-primary bg-accent-primary/10 px-3 py-1 rounded-full mb-4">
-                PlayStation 5
+                {product.category}
               </span>
-              <h1 className="text-5xl font-bold mb-4">
-                Product Details {productId && `(ID: ${productId})`}
-              </h1>
-              <p className="text-text-secondary text-lg">
-                Product details will load from the database in Phase 4
-              </p>
+              <h1 className="text-5xl font-bold mb-4">{product.name}</h1>
+              <p className="text-text-secondary text-lg">{product.product_type}</p>
             </div>
 
             {/* Rating */}
@@ -66,28 +137,32 @@ export default function ProductDetailsPage({ params }: ProductDetailsPageProps) 
                   <Star
                     key={i}
                     className={`w-5 h-5 ${
-                      i < 4
+                      i < Math.floor(product.rating)
                         ? 'fill-accent-primary text-accent-primary'
                         : 'text-text-secondary'
                     }`}
                   />
                 ))}
               </div>
-              <span className="text-text-secondary">(256 reviews)</span>
+              <span className="text-text-secondary">({product.rating} rating)</span>
             </div>
 
             {/* Price */}
             <div className="space-y-2">
               <div className="flex items-center gap-4">
                 <span className="text-5xl font-bold text-accent-primary">
-                  $59.99
+                  ${product.price.toFixed(2)}
                 </span>
-                <span className="text-2xl text-text-secondary line-through">
-                  $69.99
-                </span>
-                <span className="inline-block bg-red-500 text-white px-3 py-1 rounded-lg font-bold">
-                  -14%
-                </span>
+                {product.original_price > product.price && (
+                  <>
+                    <span className="text-2xl text-text-secondary line-through">
+                      ${product.original_price.toFixed(2)}
+                    </span>
+                    <span className="inline-block bg-red-500 text-white px-3 py-1 rounded-lg font-bold">
+                      -{product.discount_percentage}%
+                    </span>
+                  </>
+                )}
               </div>
             </div>
 
@@ -95,7 +170,7 @@ export default function ProductDetailsPage({ params }: ProductDetailsPageProps) 
             <div className="space-y-4">
               <h3 className="text-xl font-semibold">Description</h3>
               <p className="text-text-secondary leading-relaxed">
-                Full product description will load from the database in Phase 4. This will include detailed information about the product, its features, and specifications.
+                {product.description}
               </p>
             </div>
 
@@ -105,19 +180,21 @@ export default function ProductDetailsPage({ params }: ProductDetailsPageProps) 
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
                   <p className="text-text-secondary">Platform</p>
-                  <p className="font-semibold">PlayStation 5</p>
+                  <p className="font-semibold">{product.platform}</p>
                 </div>
                 <div>
                   <p className="text-text-secondary">Type</p>
-                  <p className="font-semibold">Digital Game</p>
+                  <p className="font-semibold">{product.product_type}</p>
                 </div>
                 <div>
                   <p className="text-text-secondary">Stock</p>
-                  <p className="font-semibold text-green-400">In Stock (12 available)</p>
+                  <p className={`font-semibold ${product.stock > 0 ? 'text-green-400' : 'text-red-400'}`}>
+                    {product.stock > 0 ? `In Stock (${product.stock} available)` : 'Out of Stock'}
+                  </p>
                 </div>
                 <div>
                   <p className="text-text-secondary">SKU</p>
-                  <p className="font-semibold">PS5-SAMPLE-001</p>
+                  <p className="font-semibold">{product.sku}</p>
                 </div>
               </div>
             </div>
@@ -130,14 +207,14 @@ export default function ProductDetailsPage({ params }: ProductDetailsPageProps) 
                 <div className="flex items-center gap-2 glass-effect px-4 py-2 rounded-lg">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="font-bold"
+                    className="font-bold hover:text-accent-primary"
                   >
                     −
                   </button>
                   <span className="w-8 text-center">{quantity}</span>
                   <button
                     onClick={() => setQuantity(quantity + 1)}
-                    className="font-bold"
+                    className="font-bold hover:text-accent-primary"
                   >
                     +
                   </button>
@@ -146,26 +223,29 @@ export default function ProductDetailsPage({ params }: ProductDetailsPageProps) 
 
               {/* Buy Buttons */}
               <div className="flex gap-4">
-                <button className="btn-primary flex-1 flex items-center justify-center space-x-2">
+                <button
+                  onClick={handleAddToCart}
+                  disabled={product.stock === 0}
+                  className="btn-primary flex-1 flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
                   <ShoppingCart className="w-5 h-5" />
-                  <span>Add to Cart</span>
+                  <span>{added ? '✓ Added to Cart!' : 'Add to Cart'}</span>
                 </button>
-                <button className="btn-secondary px-6 flex items-center justify-center space-x-2">
+                <button
+                  onClick={() => setIsWishlisted(!isWishlisted)}
+                  className="btn-secondary px-6 flex items-center justify-center space-x-2"
+                >
                   <Heart
                     className={`w-5 h-5 ${
-                      isWishlisted ? 'fill-current' : ''
+                      isWishlisted ? 'fill-current text-red-500' : ''
                     }`}
-                    onClick={() => setIsWishlisted(!isWishlisted)}
                   />
-                </button>
-                <button className="btn-secondary px-6 flex items-center justify-center space-x-2">
-                  <Share2 className="w-5 h-5" />
                 </button>
               </div>
 
-              <button className="w-full btn-outline">
+              <Link href="/checkout" className="w-full block text-center btn-outline py-3">
                 Buy Now
-              </button>
+              </Link>
             </div>
 
             {/* Shipping Info */}
@@ -187,22 +267,6 @@ export default function ProductDetailsPage({ params }: ProductDetailsPageProps) 
             </div>
           </motion.div>
         </div>
-
-        {/* Related Products */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mt-20"
-        >
-          <h2 className="text-3xl font-bold mb-8">Related Products</h2>
-          <div className="glass-effect rounded-2xl p-8 text-center">
-            <p className="text-text-secondary">
-              Related products will load from the database in Phase 4
-            </p>
-          </div>
-        </motion.div>
       </div>
     </div>
   )

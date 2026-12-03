@@ -4,17 +4,30 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ShoppingCart } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useCartStore } from '@/store/cartStore'
 
 interface Product {
   id: string
   name: string
   price: number
   image_url: string
+  description?: string
+  original_price?: number
+  discount_percentage?: number
+  category?: string
+  platform?: string
+  product_type?: string
+  condition?: string
+  stock?: number
+  rating?: number
+  sku?: string
 }
 
 export function PS5Consoles() {
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
+  const [addedId, setAddedId] = useState<string | null>(null)
+  const addItem = useCartStore((state) => state.addItem)
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -86,9 +99,31 @@ export function PS5Consoles() {
 
                 {/* Buttons */}
                 <div className="flex gap-2 pt-2">
-                  <button className="flex-1 btn-secondary text-sm flex items-center justify-center space-x-2 hover:bg-accent-primary/30 transition-colors">
+                  <button
+                    onClick={() => {
+                      addItem({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        image_url: product.image_url,
+                        description: product.description || '',
+                        original_price: product.original_price || product.price,
+                        discount_percentage: product.discount_percentage || 0,
+                        category: product.category || 'Consoles',
+                        platform: product.platform || 'PS5',
+                        product_type: product.product_type || 'Console',
+                        condition: product.condition || 'new',
+                        stock: product.stock || 999,
+                        rating: product.rating || 4.5,
+                        sku: product.sku || '',
+                      })
+                      setAddedId(product.id)
+                      setTimeout(() => setAddedId(null), 2000)
+                    }}
+                    className="flex-1 btn-secondary text-sm flex items-center justify-center space-x-2 hover:bg-accent-primary/30 transition-colors"
+                  >
                     <ShoppingCart className="w-4 h-4" />
-                    <span>Add</span>
+                    <span>{addedId === product.id ? '✓ Added!' : 'Add'}</span>
                   </button>
                   <Link
                     href={`/products/${product.id}`}
