@@ -64,10 +64,22 @@ export default function CheckoutPage() {
       if (result.success) {
         setSubmitted(true)
         clearCart()
+
+        // Generate WhatsApp message with order details
+        const itemsList = items
+          .map((item) => `${item.product.name} (x${item.quantity})`)
+          .join('\n')
+
+        const whatsappMessage = `🛒 *New Order Received*\n\n📋 Order ID: ${result.orderId}\n\n👤 *Customer Info:*\nName: ${shippingData.fullName}\nEmail: ${shippingData.email}\nPhone: ${shippingData.phone}\n\n📍 *Shipping Address:*\n${shippingData.address}\n${shippingData.city}, ${shippingData.state} ${shippingData.postalCode}\n${shippingData.country}\n\n🛍️ *Items:*\n${itemsList}\n\n💰 *Order Summary:*\nSubtotal: $${getSubtotal().toFixed(2)}\nShipping: ${getShippingCost() === 0 ? 'FREE' : '$' + getShippingCost().toFixed(2)}\nTotal: $${getTotalPrice().toFixed(2)}\n\n💳 Payment Method: ${paymentMethod}`
+
+        const whatsappUrl = `https://wa.me/19282742786?text=${encodeURIComponent(whatsappMessage)}`
+
         setTimeout(() => {
           alert(
-            `✓ Order placed successfully!\n\nOrder ID: #${result.orderId}\n\nOrder details have been sent to vaultgame739@gmail.com`
+            `✓ Order placed successfully!\n\nOrder ID: #${result.orderId}\n\nOpening WhatsApp to send order details...`
           )
+          // Open WhatsApp with order details
+          window.open(whatsappUrl, '_blank')
           window.location.href = '/'
         }, 500)
       } else {
