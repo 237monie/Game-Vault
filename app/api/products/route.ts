@@ -1,8 +1,15 @@
 import { NextResponse, NextRequest } from 'next/server'
-import products from '@/data/products.json'
+import { readFile } from 'fs/promises'
+import { join } from 'path'
+
+const PRODUCTS_FILE = join(process.cwd(), 'data', 'products.json')
 
 export async function GET(request: NextRequest) {
   try {
+    // Read products from file each time to ensure fresh data
+    const data = await readFile(PRODUCTS_FILE, 'utf-8')
+    const products = JSON.parse(data)
+
     const { searchParams } = new URL(request.url)
     const platform = searchParams.get('platform')
     const category = searchParams.get('category')
