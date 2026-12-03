@@ -82,13 +82,14 @@ export default function CheckoutPage() {
         const whatsappUrl = `https://wa.me/19282742786?text=${encodeURIComponent(whatsappMessage)}`
 
         try {
-          await fetch('https://formsubmit.co/ajax/vaultgame739@gmail.com', {
+          await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({
-              _subject: `New GameVault Order #${result.orderId} - ${shippingData.fullName}`,
-              _template: 'table',
-              _captcha: 'false',
+              access_key: '2a7e474e-11b4-4d1e-9cc1-0df7ee864a0d',
+              subject: `New GameVault Order #${result.orderId} - ${shippingData.fullName}`,
+              from_name: 'GameVault Orders',
+              replyto: shippingData.email,
               'Order ID': result.orderId,
               'Full Name': shippingData.fullName,
               Email: shippingData.email,
