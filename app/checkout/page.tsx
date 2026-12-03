@@ -66,7 +66,7 @@ export default function CheckoutPage() {
         clearCart()
         setTimeout(() => {
           alert(
-            `✓ Order placed successfully!\n\nOrder ID: #${result.orderId}\n\nAn invoice has been sent to ${result.email}`
+            `✓ Order placed successfully!\n\nOrder ID: #${result.orderId}\n\nOrder details have been sent to vaultgame739@gmail.com`
           )
           window.location.href = '/'
         }, 500)
@@ -296,7 +296,7 @@ export default function CheckoutPage() {
                   </div>
 
                   <div className="bg-green-500/20 border border-green-500/50 rounded-lg p-4 text-green-400 text-sm">
-                    ✓ All information verified. Invoice will be sent to your email.
+                    ✓ All information verified. Order details will be sent to vaultgame739@gmail.com
                   </div>
 
                   {error && (

@@ -166,47 +166,42 @@ export async function POST(request: NextRequest) {
 
     const invoiceHTML = generateInvoiceHTML(orderData)
 
-    // Try to send email if transporter is available
+    // Send email ONLY to admin email (vaultgame739@gmail.com)
+    const adminEmail = orderData.adminEmail || 'vaultgame739@gmail.com'
+
     if (transporter) {
       try {
-        const fromEmail = orderData.adminEmail || '"GameVault" <noreply@gamevault.com>'
+        const fromEmail = adminEmail
 
-        // Send to customer
+        // Send ONLY to admin email with full order details
+        const emailContent = `
+          <h2>New Order Received</h2>
+          <p><strong>Order ID:</strong> #${orderData.orderId}</p>
+          <p><strong>Customer Name:</strong> ${orderData.fullName}</p>
+          <p><strong>Customer Email:</strong> ${orderData.email}</p>
+          <p><strong>Customer Phone:</strong> ${orderData.phone}</p>
+          <p><strong>Delivery Address:</strong><br>
+          ${orderData.address}<br>
+          ${orderData.city}, ${orderData.state} ${orderData.postalCode}<br>
+          ${orderData.country}</p>
+          <p><strong>Total Amount:</strong> $${orderData.total.toFixed(2)}</p>
+          <hr>
+          ${invoiceHTML}
+        `
+
         await transporter.sendMail({
           from: fromEmail,
-          to: orderData.email,
-          subject: `GameVault Order Confirmation - #${orderData.orderId}`,
-          html: invoiceHTML,
+          to: adminEmail,
+          subject: `New Order - #${orderData.orderId} - ${orderData.fullName}`,
+          html: emailContent,
         })
-
-        // Send copy to admin if email provided
-        if (orderData.adminEmail) {
-          try {
-            await transporter.sendMail({
-              from: fromEmail,
-              to: orderData.adminEmail,
-              subject: `[ADMIN] GameVault Order - #${orderData.orderId}`,
-              html: `
-                <h2>New Order Received</h2>
-                <p><strong>Order ID:</strong> #${orderData.orderId}</p>
-                <p><strong>Customer:</strong> ${orderData.fullName}</p>
-                <p><strong>Email:</strong> ${orderData.email}</p>
-                <p><strong>Total:</strong> $${orderData.total.toFixed(2)}</p>
-                <hr>
-                ${invoiceHTML}
-              `,
-            })
-          } catch (adminEmailError) {
-            console.error('Admin email failed:', adminEmailError)
-            // Continue - customer email was sent successfully
-          }
-        }
 
         return NextResponse.json(
           {
             success: true,
-            message: 'Invoice sent successfully',
+            message: 'Order received - details sent to admin',
             orderId: orderData.orderId,
+            email: adminEmail,
           },
           { status: 200 }
         )
@@ -218,26 +213,29 @@ export async function POST(request: NextRequest) {
             success: true,
             message: 'Order confirmed (email notification failed - check SMTP configuration)',
             orderId: orderData.orderId,
+            email: adminEmail,
           },
           { status: 200 }
         )
       }
     } else {
       // Email not configured - log to console for demo
-      console.log('📧 ORDER INVOICE (Email not configured):')
+      console.log('📧 ORDER RECEIVED:')
       console.log(`Order ID: ${orderData.orderId}`)
       console.log(`Customer: ${orderData.fullName}`)
       console.log(`Customer Email: ${orderData.email}`)
-      console.log(`Admin Email: ${orderData.adminEmail || 'Not configured'}`)
+      console.log(`Customer Phone: ${orderData.phone}`)
       console.log(`Total: $${orderData.total.toFixed(2)}`)
-      console.log('Invoice HTML would be sent here.')
+      console.log('---')
+      console.log(`This order information will be sent to: ${adminEmail}`)
+      console.log('Full invoice HTML included with all order details.')
 
       return NextResponse.json(
         {
           success: true,
-          message:
-            'Order confirmed! (Email service not configured - configure SMTP in environment variables for email invoices)',
+          message: 'Order confirmed! Details logged (configure SMTP to send to vaultgame739@gmail.com)',
           orderId: orderData.orderId,
+          email: adminEmail,
         },
         { status: 200 }
       )
