@@ -873,5 +873,53 @@
     "price": 600,
     "image_url": "/products/ps5-spiderman-2-limited.jpg",
     "sku": "PS5-SPIDERMAN2-LTD"
+  },
+  {
+    "id": "56",
+    "name": "DualSense Wireless Controller - Marvel's Spider-Man 2 Limited Edition",
+    "description": "Limited edition PS5 DualSense controller with black and red Spider-Man 2 symbiote design and white spider emblem.",
+    "price": 109.99,
+    "original_price": 109.99,
+    "discount_percentage": 0,
+    "image_url": "/products/dualsense-spiderman-2.jpg",
+    "category": "Accessories",
+    "platform": "PS5",
+    "product_type": "Controller",
+    "condition": "new",
+    "stock": 6,
+    "rating": 4.8,
+    "sku": "DS-SPIDERMAN2-LTD"
+  },
+  {
+    "id": "57",
+    "name": "DualSense Wireless Controller - Marvel's Wolverine Limited Edition (Black)",
+    "description": "Limited edition PS5 DualSense controller with black and silver Wolverine claw-mark design.",
+    "price": 89.99,
+    "original_price": 89.99,
+    "discount_percentage": 0,
+    "image_url": "/products/dualsense-wolverine-black.jpg",
+    "category": "Accessories",
+    "platform": "PS5",
+    "product_type": "Controller",
+    "condition": "new",
+    "stock": 6,
+    "rating": 4.8,
+    "sku": "DS-WOLVERINE-BLK"
+  },
+  {
+    "id": "58",
+    "name": "DualSense Wireless Controller - Marvel's Wolverine Limited Edition (Yellow)",
+    "description": "Limited edition PS5 DualSense controller in Battle Yellow with black Wolverine claw-mark design. Controller only, game sold separately.",
+    "price": 89.99,
+    "original_price": 89.99,
+    "discount_percentage": 0,
+    "image_url": "/products/dualsense-wolverine-yellow.jpg",
+    "category": "Accessories",
+    "platform": "PS5",
+    "product_type": "Controller",
+    "condition": "new",
+    "stock": 6,
+    "rating": 4.8,
+    "sku": "DS-WOLVERINE-YLW"
   }
 ]
