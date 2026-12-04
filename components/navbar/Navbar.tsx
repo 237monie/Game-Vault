@@ -11,10 +11,10 @@ export function Navbar() {
 
   const navLinks = [
     { label: 'Home', href: '/' },
-    { label: 'PlayStation', href: '/products?platform=PS5' },
-    { label: 'Xbox', href: '/products?platform=Xbox' },
-    { label: 'Nintendo', href: '/products?platform=Nintendo' },
-    { label: 'Accessories', href: '/products?category=Accessories' },
+    { label: 'PlayStation', href: '/products?platform=playstation&category=Consoles' },
+    { label: 'Xbox', href: '/products?platform=xbox&category=Consoles' },
+    { label: 'Nintendo', href: '/products?platform=nintendo&category=Consoles' },
+    { label: 'Accessories', href: '/products?category=Games,Accessories' },
     { label: 'Consoles', href: '/products?category=Consoles' },
     { label: 'Collectibles', href: '/products?category=Collectibles' },
     { label: 'Deals', href: '/products?discount=true' },

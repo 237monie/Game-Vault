@@ -17,7 +17,7 @@ const platforms: Platform[] = [
   {
     name: 'PlayStation 5',
     badge: 'PS5',
-    href: '/products?platform=ps5',
+    href: '/products?platform=ps5&category=Consoles',
     gradient: 'from-blue-600 via-blue-500 to-cyan-400',
     borderColor: 'border-blue-500/50',
     glowColor: 'shadow-blue-500/50',
@@ -26,7 +26,7 @@ const platforms: Platform[] = [
   {
     name: 'PlayStation 4',
     badge: 'PS4',
-    href: '/products?platform=ps4',
+    href: '/products?platform=ps4&category=Consoles',
     gradient: 'from-blue-500 via-blue-400 to-indigo-400',
     borderColor: 'border-blue-400/50',
     glowColor: 'shadow-blue-400/50',
@@ -35,7 +35,7 @@ const platforms: Platform[] = [
   {
     name: 'Xbox Series X',
     badge: 'XBOX',
-    href: '/products?platform=xbox',
+    href: '/products?platform=xbox&category=Consoles',
     gradient: 'from-green-600 via-green-500 to-emerald-400',
     borderColor: 'border-green-500/50',
     glowColor: 'shadow-green-500/50',
@@ -44,7 +44,7 @@ const platforms: Platform[] = [
   {
     name: 'Nintendo Switch',
     badge: '🎮',
-    href: '/products?platform=nintendo',
+    href: '/products?platform=nintendo&category=Consoles',
     gradient: 'from-red-600 via-red-500 to-pink-400',
     borderColor: 'border-red-500/50',
     glowColor: 'shadow-red-500/50',
@@ -53,7 +53,7 @@ const platforms: Platform[] = [
   {
     name: 'Gaming Accessories',
     badge: '⚡',
-    href: '/products?category=accessories',
+    href: '/products?category=Games,Accessories',
     gradient: 'from-purple-600 via-purple-500 to-pink-400',
     borderColor: 'border-purple-500/50',
     glowColor: 'shadow-purple-500/50',

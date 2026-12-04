@@ -19,11 +19,16 @@ export async function GET(request: NextRequest) {
     let filtered = [...products]
 
     if (platform && platform !== 'all') {
-      filtered = filtered.filter(p => p.platform.toLowerCase() === platform.toLowerCase())
+      const wanted = platform.toLowerCase()
+      filtered = filtered.filter((p) => {
+        const pl = p.platform.toLowerCase()
+        return wanted === 'playstation' ? pl.startsWith('ps') : pl === wanted
+      })
     }
 
     if (category && category !== 'all') {
-      filtered = filtered.filter(p => p.category.toLowerCase() === category.toLowerCase())
+      const wanted = category.toLowerCase().split(',').map((c) => c.trim())
+      filtered = filtered.filter((p) => wanted.includes(p.category.toLowerCase()))
     }
 
     if (minPrice) {
