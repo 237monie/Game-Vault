@@ -24,8 +24,8 @@ interface Product {
   sku?: string
 }
 
-// PS5 Slim Disc, PS5 Slim Digital, PS5 Pro, Xbox Series X
-const FEATURED_IDS = ['33', '34', '41', '35']
+// Wolverine LE, Spider-Man 2 LE, PS5 Slim Disc, PS5 Slim Digital, PS5 Pro, Xbox Series X
+const FEATURED_IDS = ['54', '55', '33', '34', '41', '35']
 
 export function PS5Consoles() {
   const [products, setProducts] = useState<Product[]>([])
@@ -72,7 +72,7 @@ export function PS5Consoles() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {products.map((product, index) => (
             <motion.div
               key={product.id}

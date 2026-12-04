@@ -841,5 +841,37 @@
     "stock": 12,
     "rating": 4.6,
     "sku": "NSW-SWITCH-LITE"
+  },
+  {
+    "id": "54",
+    "name": "PlayStation 5 Digital Edition Marvel's Wolverine Battle Yellow Limited Edition Bundle",
+    "description": "Limited edition PS5 Digital Edition with Battle Yellow Wolverine console covers and a matching DualSense wireless controller.",
+    "original_price": 600,
+    "discount_percentage": 0,
+    "category": "Consoles",
+    "platform": "PS5",
+    "product_type": "Console",
+    "condition": "new",
+    "stock": 10,
+    "rating": 4.9,
+    "price": 600,
+    "image_url": "/products/ps5-wolverine-limited.webp",
+    "sku": "PS5-WOLVERINE-LTD"
+  },
+  {
+    "id": "55",
+    "name": "PS5 Spider-Man 2 Limited Edition Console",
+    "description": "Limited edition PS5 console with Marvel's Spider-Man 2 inspired red and black covers and a matching DualSense wireless controller.",
+    "original_price": 600,
+    "discount_percentage": 0,
+    "category": "Consoles",
+    "platform": "PS5",
+    "product_type": "Console",
+    "condition": "new",
+    "stock": 10,
+    "rating": 4.9,
+    "price": 600,
+    "image_url": "/products/ps5-spiderman-2-limited.jpg",
+    "sku": "PS5-SPIDERMAN2-LTD"
   }
 ]
