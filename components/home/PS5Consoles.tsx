@@ -24,6 +24,9 @@ interface Product {
   sku?: string
 }
 
+// PS5 Slim Disc, PS5 Slim Digital, PS5 Pro, Xbox Series X
+const FEATURED_IDS = ['33', '34', '41', '35']
+
 export function PS5Consoles() {
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
@@ -33,9 +36,12 @@ export function PS5Consoles() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await fetch('/api/products?category=Consoles&platform=PS5')
+        const res = await fetch('/api/products?category=Consoles')
         const data = await res.json()
-        setProducts(Array.isArray(data) ? data : data.products || [])
+        const all: Product[] = Array.isArray(data) ? data : data.products || []
+        setProducts(
+          FEATURED_IDS.map((id) => all.find((p) => p.id === id)).filter((p): p is Product => Boolean(p))
+        )
       } catch (error) {
         console.error('Failed to fetch PS5 consoles:', error)
       } finally {
@@ -59,10 +65,10 @@ export function PS5Consoles() {
           className="text-center mb-12"
         >
           <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="text-gradient">PlayStation 5 Consoles</span>
+            <span className="text-gradient">Featured Consoles</span>
           </h2>
           <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-            Experience next-gen gaming with the latest PS5 models
+            Experience next-gen gaming with the latest PlayStation and Xbox consoles
           </p>
         </motion.div>
 
