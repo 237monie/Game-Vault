@@ -921,5 +921,37 @@
     "stock": 6,
     "rating": 4.8,
     "sku": "DS-WOLVERINE-YLW"
+  },
+  {
+    "id": "59",
+    "name": "Grand Theft Auto VI (PS5 Disc)",
+    "description": "Grand Theft Auto VI on PS5 disc. Explore the state of Leonida and the streets of Vice City in Rockstar Games' latest open-world adventure.",
+    "price": 60.99,
+    "original_price": 60.99,
+    "discount_percentage": 0,
+    "image_url": "/products/gta-vi-disc.jpg",
+    "category": "Games",
+    "platform": "PS5",
+    "product_type": "Disc Game",
+    "condition": "new",
+    "stock": 10,
+    "rating": 4.9,
+    "sku": "PS5-GTA-VI-DISC"
+  },
+  {
+    "id": "60",
+    "name": "Grand Theft Auto VI Ultimate Edition",
+    "description": "Grand Theft Auto VI Ultimate Edition for PS5. Includes the full game plus bonus vehicles, weapons, properties, outfits and Vice City Style content.",
+    "price": 80.99,
+    "original_price": 80.99,
+    "discount_percentage": 0,
+    "image_url": "/products/gta-vi-ultimate.jpg",
+    "category": "Games",
+    "platform": "PS5",
+    "product_type": "Ultimate Edition",
+    "condition": "new",
+    "stock": 10,
+    "rating": 4.9,
+    "sku": "PS5-GTA-VI-ULT"
   }
 ]
