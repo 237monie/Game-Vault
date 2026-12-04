@@ -110,7 +110,7 @@ export default function ProductDetailsPage({ params }: ProductDetailsPageProps) 
             <img
               src={product.image_url}
               alt={product.name}
-              className="w-full h-full object-cover rounded-lg"
+              className="w-full h-full max-h-[32rem] object-contain rounded-lg"
             />
           </motion.div>
 
